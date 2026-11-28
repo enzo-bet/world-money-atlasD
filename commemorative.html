@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commemorative Currency | World Money Atlas</title>
+<meta name="description" content="Commemorative coins and banknotes from around the world, by country and date.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="extra.css">
+<!-- ADSENSE: paste your Google AdSense code here -->
+</head>
+<body>
+<header><a class="logo" href="index.html#catalogue"><img class="logo-img" src="logo.svg" alt="" width="90" height="54"> WORLD MONEY <b>ATLAS</b></a>
+<nav><a class="nav-link" href="index.html#catalogue">Catalogue</a><a class="nav-link" href="index.html#calculator">Calculator</a><a class="nav-link on" href="commemorative.html">Commemorative designs</a><a class="nav-link" href="index.html#other">Other money</a><a class="nav-link" href="fictional.html">Fictional money</a><a class="nav-link" href="metals.html">Gold &amp; gems</a><a class="nav-link" href="crypto.html">Digital currencies</a><a class="nav-link" href="index.html#security">Security</a><a class="nav-link" href="index.html#marked">Marked money</a><a class="nav-link" href="index.html#making">Money-making</a></nav></header>
+<main class="view prose">
+<h1>Commemorative designs</h1>
+<p class="lead">Special issues celebrating people, events, anniversaries and national milestones, which you can group by country, currency or denomination. Each group is in date order.</p>
+<div class="status-note"><strong>About the pictures:</strong> they are illustrations drawn by this site, not photos or copies of the real artwork. Where the real colour or metal is known, the illustration uses it. Commemorative issues may circulate as legal tender, be made only for collectors, or be something in between, so check each issue.</div>
+
+<div class="filters"><label class="groupby">Group by <select id="group"><option value="country">Country</option><option value="currency">Currency</option><option value="denomination">Denomination</option></select></label><input id="search" type="search" placeholder="Search country, event or denomination…">
+<select id="kind"><option value="">Coins and banknotes</option><option>Coin</option><option>Banknote</option></select>
+<select id="status"><option value="">Any status</option><option value="circulating">Circulating / legal tender</option><option value="collector">Collector issue</option><option value="unknown">Status to verify</option></select></div>
+<h2 class="pickttl">Pick a denomination</h2>
+<p class="muted">Tap a coin or note to see only those issues: penny, nickel, dime, quarter, loonie, toonie, banknotes and more.</p>
+<div id="picks" class="picks" aria-label="Pick a denomination"></div>
+<p id="count" class="muted"></p>
+<nav id="jump" class="chips" aria-label="Jump to a group"></nav>
+<div id="groups"></div>
+<p class="note">Canada's commemorative coins (1¢ to $2) are listed in full, plus the US state, America the Beautiful and Native American coins, UK 50p and £2, and a selection of euro 2 coins; other countries are a starter selection. Thousands of commemoratives exist. To add one, copy a line in js/data-commem.js and fill in the country, year, value and a short description.</p>
+</main>
+<footer><p>WORLD MONEY ATLAS</p><small>Commemorative issue details should be checked against the issuing authority before publishing. <a href="privacy.html">Privacy Policy</a></small></footer>
+<script src="data-commem.js"></script><script src="data-commem-ca.js"></script><script src="data-commem-ca2.js"></script><script src="data-commem-more.js"></script><script src="data-design.js"></script><script src="motifs.js"></script><script src="illustrate.js"></script><script src="commemorative.js"></script>
+</body></html>

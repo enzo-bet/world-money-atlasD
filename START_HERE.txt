@@ -1,0 +1,14 @@
+WORLD MONEY ATLAS - PICTURE FOLDERS
+===================================
+There is one folder per currency, named like "CAD Canadian dollar".
+Inside each: a "Banknotes" folder, a "Coins" folder, and _FILENAMES.txt listing the exact file names to use.
+
+File name rule:   <value>-<side>.<jpg|png|webp>
+   Banknotes/5-front.jpg        Banknotes/5-back.jpg
+   Coins/0.25-front.png         Coins/0.25-back.png        Coins/0.25-edge.png  (edge is optional)
+The value is the plain number: 25 cents = 0.25, 1 cent = 0.01, 5 dollars = 5.
+
+CHECKLIST.csv lists every picture slot in the whole project. Open it in Excel and tick "Done?" as you go.
+Don't rename the folders: the website looks for these exact names.
+
+Only add pictures you're allowed to publish online.

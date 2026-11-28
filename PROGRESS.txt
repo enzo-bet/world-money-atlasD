@@ -1,0 +1,30 @@
+PICTURE PROGRESS
+================
+Currencies you have started (front AND back present = done):
+
+AED UAE dirham: 11 of 11 done
+AFN Afghan afghani: 12 of 12 done
+ALL Albanian lek: 12 of 12 done
+AMD Armenian dram: 12 of 12 done
+AOA Angolan kwanza: 5 of 5 done
+ARS Argentine peso: 11 of 11 done
+ATS Austrian schilling: 11 of 17 done  -  still needed: coin 1 gr., coin 2 gr., coin 5 gr., coin 10 gr., coin 50 gr., coin S 20
+AUD Australian dollar: 11 of 11 done
+AWG Aruban florin: 12 of 12 done
+AZN Azerbaijani manat: 13 of 13 done
+BAM Bosnia-Herzegovina convertible mark: 11 of 12 done  -  still needed: coin 50 f.
+BBD Barbadian dollar: 11 of 11 done
+BDT Bangladeshi taka: 13 of 13 done
+BEF Belgian franc: 10 of 10 done
+BHD Bahraini dinar: 11 of 11 done
+BIF Burundian franc: 11 of 11 done
+BMD Bermudian dollar: 12 of 12 done
+
+Overall: 189 of 2021 denominations have both sides (9%).
+
+Changes made when your pictures were merged into the new folders:
+  - All filenames fixed to the exact names the site needs (value-side.jpg). Almost all had a doubled extension such as ".jpg.jpg".
+  - AFN Afghan afghani: the pictures named "10000" show the 1000 afghani note, so they are now "1000".
+  - ALL Albanian lek: "5000-front.jpg" was actually an Armenian 5000 dram note, so it was left out. The real Albanian 5000 lek front was kept.
+  - ATS Austrian schilling: "0.5-front" was an Aruban 50 cent coin, so it was left out. That slot still needs the Austrian 50 groschen front.
+  - Denominations you photographed that were missing from the site data were added: BHD 1 fils coin, ATS 2 schilling coin, BIF 10 and 20 franc notes, BMD $1 note.

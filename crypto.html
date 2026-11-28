@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Currencies | World Money Atlas</title>
+<meta name="description" content="Bitcoin, Ethereum, stablecoins and central bank digital currencies: how they work, their history and a value calculator.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="extra.css">
+<!-- ADSENSE: paste your Google AdSense code here -->
+</head>
+<body>
+<header><a class="logo" href="index.html#catalogue"><img class="logo-img" src="logo.svg" alt="" width="90" height="54"> WORLD MONEY <b>ATLAS</b></a>
+<nav><a class="nav-link" href="index.html#catalogue">Catalogue</a><a class="nav-link" href="index.html#calculator">Calculator</a><a class="nav-link" href="commemorative.html">Commemorative designs</a><a class="nav-link" href="index.html#other">Other money</a><a class="nav-link" href="fictional.html">Fictional money</a><a class="nav-link" href="metals.html">Gold &amp; gems</a><a class="nav-link on" href="crypto.html">Digital currencies</a><a class="nav-link" href="index.html#security">Security</a><a class="nav-link" href="index.html#marked">Marked money</a><a class="nav-link" href="index.html#making">Money-making</a></nav></header>
+<main class="view prose">
+<h1>Digital currencies</h1>
+<p class="lead">Money that exists only as records on a computer network: cryptocurrencies such as Bitcoin, dollar-pegged stablecoins, and the digital cash that central banks are testing.</p>
+<div class="status-note"><strong>Prices move every second.</strong> The page tries to download live prices when it opens. If it cannot, it shows a snapshot from <span id="cdate"></span> (Coinbase Exchange, via a news report). This page is information, not advice, and crypto can lose most of its value quickly.</div>
+<p id="cstatus" class="muted fine">Loading live prices…</p>
+
+<h2>Calculator: what is it worth?</h2>
+<div class="calc mcalc"><input id="amt1" type="number" min="0" step="any" value="1" aria-label="Amount of coin"><select id="coin1" aria-label="Coin"></select><select id="u1" aria-label="Unit"></select><span>in</span><select id="fiat1" aria-label="Currency"></select></div>
+<div id="out1"></div>
+<div class="table-wrap"><table id="t1"></table></div>
+
+<h2>Calculator: how much can I buy?</h2>
+<div class="calc mcalc"><input id="amt2" type="number" min="0" step="any" value="1000" aria-label="Amount of money"><select id="fiat2" aria-label="Currency"></select></div>
+<div class="table-wrap"><table id="t2"></table></div>
+
+<h2>Calculator: swap one coin for another</h2>
+<div class="calc mcalc"><input id="amtA" type="number" min="0" step="any" value="1" aria-label="Amount"><select id="cA" aria-label="Coin"></select><select id="uA" aria-label="Unit"></select><span>is worth as much as</span><select id="cB" aria-label="Other coin"></select></div>
+<div id="out3"></div>
+
+<h2>The coins</h2>
+<div id="ccards" class="cards"></div>
+
+<h2>A short history</h2>
+<ul id="timeline" class="links"></ul>
+
+<h2>Central bank digital currencies</h2>
+<p class="muted">Unlike Bitcoin, these are issued by a country's central bank and count as that country's official money.</p>
+<div class="table-wrap"><table id="cbdc"></table></div>
+
+<h2>How it works, and the risks</h2>
+<div class="cards">
+  <article><h3>Blockchain</h3><p>A shared ledger copied across thousands of computers. New entries are added in groups called blocks, and every block links to the one before, so old records are very hard to change.</p></article>
+  <article><h3>Wallets and keys</h3><p>A wallet holds the secret keys that prove you own coins. Whoever has the keys controls the coins. Lose the keys and the coins are gone; share them and anyone can take the coins.</p></article>
+  <article><h3>Volatility</h3><p>Prices can move 10% or more in a day. Stablecoins try to avoid that by tracking a currency, but they carry the risk that their backing falls short.</p></article>
+  <article><h3>Scams and failures</h3><p>Crypto transactions generally cannot be reversed and are not covered by bank deposit insurance. Exchanges have collapsed and scams are common, so check any company or offer carefully.</p></article>
+  <article><h3>Taxes and law</h3><p>Rules differ by country. Many tax authorities treat crypto as property or income, so selling or spending it can create a tax bill.</p></article>
+</div>
+<p class="note">Learn more: <a class="hist" href="https://en.wikipedia.org/wiki/Bitcoin" target="_blank" rel="noopener">Bitcoin</a>, <a class="hist" href="https://en.wikipedia.org/wiki/Cryptocurrency" target="_blank" rel="noopener">Cryptocurrency</a>, <a class="hist" href="https://en.wikipedia.org/wiki/Stablecoin" target="_blank" rel="noopener">Stablecoin</a>, <a class="hist" href="https://en.wikipedia.org/wiki/Central_bank_digital_currency" target="_blank" rel="noopener">Central bank digital currency</a>. Live prices: <a class="hist" href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>, <a class="hist" href="https://coinmarketcap.com" target="_blank" rel="noopener">CoinMarketCap</a>, <a class="hist" href="https://www.coinbase.com/price" target="_blank" rel="noopener">Coinbase</a>.</p>
+</main>
+<footer><p>WORLD MONEY ATLAS</p><small>Snapshot prices; check live prices before relying on any figure. <a href="privacy.html">Privacy Policy</a></small></footer>
+<script src="data.js"></script><script src="data-more.js"></script><script src="data-metals.js"></script><script src="data-crypto.js"></script><script src="crypto.js"></script>
+<script>document.getElementById("cdate").textContent = CRYPTO_DATE;</script>
+</body></html>

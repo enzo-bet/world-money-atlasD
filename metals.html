@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precious Metals and Gems | World Money Atlas</title>
+<meta name="description" content="Gold, silver, platinum, palladium and gems: history, value and a calculator that compares them by weight and money.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="extra.css">
+<!-- ADSENSE: paste your Google AdSense code here -->
+</head>
+<body>
+<header><a class="logo" href="index.html#catalogue"><img class="logo-img" src="logo.svg" alt="" width="90" height="54"> WORLD MONEY <b>ATLAS</b></a>
+<nav><a class="nav-link" href="index.html#catalogue">Catalogue</a><a class="nav-link" href="index.html#calculator">Calculator</a><a class="nav-link" href="commemorative.html">Commemorative designs</a><a class="nav-link" href="index.html#other">Other money</a><a class="nav-link" href="fictional.html">Fictional money</a><a class="nav-link on" href="metals.html">Gold &amp; gems</a><a class="nav-link" href="crypto.html">Digital currencies</a><a class="nav-link" href="index.html#security">Security</a><a class="nav-link" href="index.html#marked">Marked money</a><a class="nav-link" href="index.html#making">Money-making</a></nav></header>
+<main class="view prose">
+<h1>Precious metals and gems</h1>
+<p class="lead">The materials that money was made of for thousands of years, and what they are worth now. Use the calculators to turn a weight into money, money into a weight, or one metal into another.</p>
+<div class="status-note"><strong>Prices are a snapshot.</strong> The metal prices were taken on <span id="pdate"></span> (<a class="hist" href="https://www.kitco.com/price/precious-metals/text-quotes" target="_blank" rel="noopener">Kitco spot prices</a>, mid-point of bid and ask) so check the live prices linked at the bottom for today's figures. Gem prices are rough ranges for a typical good stone and vary hugely with quality. Nothing here is advice for buying or selling.</div>
+
+<div class="seg viewseg" id="viewseg" role="group" aria-label="Show metals or gems"><button type="button" data-k="metals" class="on">Metals</button><button type="button" data-k="gems">Gems</button></div>
+
+<h2>Calculator: what is it worth?</h2>
+<div class="calc mcalc">
+  <select id="mat" aria-label="Material"></select>
+  <input id="wt" type="number" min="0" step="any" value="1" aria-label="Weight">
+  <select id="unit" aria-label="Unit"></select>
+  <label id="puritywrap">Purity <select id="purity"></select></label>
+  <select id="cur1" aria-label="Currency"></select>
+</div>
+<div id="out1"></div>
+<div class="table-wrap"><table id="cmp"></table></div>
+
+<h2>Calculator: how much can I buy?</h2>
+<div class="calc mcalc"><input id="amt2" type="number" min="0" step="any" value="1000" aria-label="Amount of money"><select id="cur2" aria-label="Currency"></select></div>
+<div class="table-wrap"><table id="buy"></table></div>
+<p id="rateinfo" class="muted fine">Loading exchange rates…</p>
+
+<div data-kind="metals">
+<h2>Calculator: swap one metal for another</h2>
+<div class="calc mcalc"><input id="wA" type="number" min="0" step="any" value="1" aria-label="Grams"> <span>grams of</span><select id="mA" aria-label="Metal"></select><span>is worth as much as</span><select id="mB" aria-label="Other metal"></select></div>
+<div id="out3"></div>
+</div>
+
+<div data-kind="metals">
+<h2>The metals</h2>
+<div id="mcards" class="cards"></div>
+
+<h2>Famous coins and their metal value</h2>
+<p class="muted">What the metal in each coin is worth at the prices above, ignoring collector premiums and dealer costs.</p>
+<div class="table-wrap"><table id="btable"></table></div>
+</div>
+
+<div data-kind="gems" hidden>
+<h2>Gems</h2>
+<div class="table-wrap"><table id="gtable"></table></div>
+</div>
+
+<h2>Live prices</h2>
+<div class="cards livelinks">
+  <article data-kind="metals"><h3>Metals, live</h3><ul class="links">
+    <li><a class="hist" href="https://www.kitco.com/price/precious-metals" target="_blank" rel="noopener">Kitco: gold, silver, platinum, palladium ↗</a></li>
+    <li><a class="hist" href="https://www.apmex.com/spotprices/charts" target="_blank" rel="noopener">APMEX spot price charts ↗</a></li>
+    <li><a class="hist" href="https://www.moneymetals.com/precious-metals-charts" target="_blank" rel="noopener">Money Metals charts ↗</a></li>
+    <li><a class="hist" href="https://metalcharts.org/precious-metals-prices" target="_blank" rel="noopener">MetalCharts prices ↗</a></li></ul></article>
+  <article data-kind="gems" hidden><h3>Gems, current prices</h3><ul class="links">
+    <li><a class="hist" href="https://www.idexonline.com/" target="_blank" rel="noopener">IDEX: diamond prices and market ↗</a></li>
+    <li><a class="hist" href="https://www.pricescope.com/" target="_blank" rel="noopener">Pricescope: diamond price tools ↗</a></li>
+    <li><a class="hist" href="https://www.gemselect.com/" target="_blank" rel="noopener">GemSelect: coloured gemstone listings ↗</a></li>
+    <li><a class="hist" href="https://www.gia.edu/gem-encyclopedia" target="_blank" rel="noopener">GIA gem encyclopedia ↗</a></li></ul></article>
+  <article><h3>Learn more</h3><ul class="links">
+    <li><a class="hist" href="https://en.wikipedia.org/wiki/Precious_metal" target="_blank" rel="noopener">Precious metals on Wikipedia ↗</a></li>
+    <li><a class="hist" href="https://en.wikipedia.org/wiki/Gemstone" target="_blank" rel="noopener">Gemstones on Wikipedia ↗</a></li>
+    <li><a class="hist" href="https://en.wikipedia.org/wiki/Troy_weight" target="_blank" rel="noopener">Troy weight on Wikipedia ↗</a></li>
+    <li><a class="hist" href="https://en.wikipedia.org/wiki/Carat_(mass)" target="_blank" rel="noopener">Carat on Wikipedia ↗</a></li></ul></article>
+</div>
+<p class="note">Units: a troy ounce is 31.1035 g, heavier than a regular ounce (28.35 g), and gold, silver and platinum are priced per troy ounce. A carat is 0.2 g and is used for gems. The 'karat' of gold is the number of 24ths that are pure gold (18 karat is 75% gold).</p>
+</main>
+<footer><p>WORLD MONEY ATLAS</p><small>Snapshot prices and rough gem ranges. Check a dealer or jeweller before buying or selling. <a href="privacy.html">Privacy Policy</a></small></footer>
+<script src="data.js"></script><script src="data-more.js"></script><script src="data-metals.js"></script><script src="metals.js"></script>
+<script>document.getElementById("pdate").textContent = PRICE_DATE;</script>
+</body></html>

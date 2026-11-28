@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Money Atlas</title>
+<meta name="description" content="Coins and banknotes of the world, how they are protected from forgery, how money is marked, and how it is made.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+<!-- ADSENSE: paste your Google AdSense code here -->
+</head>
+<body>
+<header>
+  <a class="logo" href="#catalogue"><img class="logo-img" src="logo.svg" alt="" width="90" height="54"> WORLD MONEY <b>ATLAS</b></a>
+  <nav>
+    <button data-v="catalogue">Catalogue</button>
+    <button data-v="calculator">Calculator</button>
+    <a class="nav-link" href="commemorative.html">Commemorative designs</a>
+    <button data-v="other">Other money</button>
+    <a class="nav-link" href="fictional.html">Fictional money</a>
+    <a class="nav-link" href="metals.html">Gold &amp; gems</a>
+    <a class="nav-link" href="crypto.html">Digital currencies</a>
+    <button data-v="security">Security</button>
+    <button data-v="marked">Marked money</button>
+    <button data-v="making">Money-making</button>
+  </nav>
+</header>
+
+<main>
+<!-- ========== CATALOGUE ========== -->
+<section id="catalogue" class="view">
+  <div class="intro">
+    <h1>Money of the world</h1>
+    <p>Explore current and former currencies. Choose a country or currency to see every coin and banknote in circulation, front and back, as illustrations. The catalogue is an expanding reference, not yet a verified census of every issue worldwide.</p>
+  </div>
+  <div class="filters">
+    <input id="q" type="search" placeholder="Search country, currency or code…">
+    <select id="region"><option value="">All regions</option></select>
+    <select id="status">
+      <option value="">Current and former</option>
+      <option value="current">Currently circulating / current issue</option>
+      <option value="former">No longer circulating / former currency</option>
+    </select>
+    <select id="tag"><option value="">Any design feature</option></select>
+    <select id="sort">
+      <option value="name">Name A–Z</option>
+      <option value="code">Code A–Z</option>
+      <option value="oldest">Date: oldest first</option>
+      <option value="newest">Date: newest first</option>
+      <option value="count">Most denominations</option>
+    </select>
+    <span id="count" class="muted"></span>
+  </div>
+  <div class="layout">
+    <div id="list" class="list"></div>
+    <aside id="panel" class="panel" aria-live="polite"></aside>
+  </div>
+<p class="disclaimer"><strong>Please note:</strong> this website may contain mistakes. Denominations, dates, descriptions, prices and links were gathered from public sources and general knowledge, and the pictures are illustrations, not the real notes and coins. Check anything important with the central bank or mint.</p>
+</section>
+
+<!-- ========== CALCULATOR ========== -->
+<section id="calculator" class="view prose" hidden>
+  <h1>Currency calculator</h1>
+  <p class="lead">Compare what an amount is worth in every currency in the catalogue.</p>
+  <div class="calc">
+    <input id="amt" type="number" min="0" step="any" value="1" aria-label="Amount">
+    <select id="from" aria-label="From currency"></select>
+    <button id="swap" title="Swap currencies" aria-label="Swap currencies">⇄</button>
+    <select id="to" aria-label="To currency"></select>
+  </div>
+  <p id="result" class="result"></p>
+  <p id="rateinfo" class="muted fine">Loading exchange rates…</p>
+  <h2>The same amount in every currency</h2>
+  <input id="cfilter" type="search" placeholder="Filter the list…">
+  <div class="table-wrap"><table id="ctable"></table></div>
+  <p class="muted fine">Exchange rates from <a class="hist" href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Exchange Rate API</a>. These are market reference rates for comparison only; banks and exchange desks charge more.</p>
+</section>
+
+<!-- ========== OTHER MONEY ========== -->
+<section id="other" class="view prose" hidden>
+  <h1>Other kinds of money</h1>
+  <p class="lead">Before and beside coins and banknotes, people have used shells, salt, stones and more. Money from stories and games has its own page: <a href="fictional.html">Fictional money</a>.</p>
+  <div class="seg" id="ofilter">
+    <button data-o="" class="on">All</button>
+    <button data-o="Historic">Historic</button>
+    <button data-o="Modern">Modern digital</button>
+  </div>
+  <div id="ocards" class="cards"></div>
+</section>
+
+<!-- ========== SECURITY ========== -->
+<section id="security" class="view prose" hidden>
+  <h1>How nations keep money from being altered or faked</h1>
+  <p class="lead">Two different threats shaped money design: <b>tampering</b> (shaving or clipping metal off real coins) and <b>counterfeiting</b> (making fakes). Every feature below answers one of them.</p>
+
+  <h2>Coins</h2>
+  <div class="cards">
+    <article><h3>Ridged (reeded) and milled edges</h3><p>When coins held real precious metal, people clipped or filed slivers off the rim and kept the metal. A coin with a ridged or patterned edge shows any shaving immediately. Machine-milled edges spread through Europe from the 1600s, including England's milled coinage in the 1660s.</p><p class="more"><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Reeding+(coin+edge)" target="_blank" rel="noopener">Read more ↗</a></p></article>
+    <article><h3>Edge lettering</h3><p>Inscriptions on the edge work like ridges but are harder to copy. The old British £1 coin carried <i>Decus et tutamen</i> ("an ornament and a safeguard"), a phrase that dates to coins once clipped for their metal. Euro €2 coins carry edge inscriptions that vary by country.</p><p class="more"><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Coin+edge+lettering" target="_blank" rel="noopener">Read more ↗</a></p></article>
+    <article><h3>Two metals in one coin</h3><p>Bimetallic coins such as the euro (€1 and €2), the British £2 and the Canadian $2 "toonie" have a ring and a core of different alloys. Joining them is difficult for a small-scale forger.</p><p class="more"><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Bimetallic+coin" target="_blank" rel="noopener">Read more ↗</a></p></article>
+    <article><h3>Complex shape and hidden details</h3><p>The British 12-sided £1 (2017) adds a hologram-like image and micro-lettering. Shape, weight, size and the metal's electrical response also matter, because vending machines and coin counters reject anything that does not match.</p><p class="more"><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Twelve-sided+pound+coin+2017" target="_blank" rel="noopener">Read more ↗</a></p></article>
+    <article><h3>Hardened dies and mint control</h3><p>Real coins are struck by steel dies under very high pressure, giving sharp relief that cast or stamped copies rarely match. Access to dies and blanks is tightly controlled by mints.</p><p class="more"><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Coining+(metalworking)" target="_blank" rel="noopener">Read more ↗</a></p></article>
+  </div>
+
+  <h2>Banknotes</h2>
+  <div class="cards">
+    <article><h3>Special substrate</h3><p>Paper notes use cotton (sometimes cotton-linen) fibres rather than wood pulp, so they feel and sound different. Polymer notes, pioneered by Australia in 1988, are plastic film that resists wear and allows clear windows.</p><p class="more"><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Banknote+substrate+cotton+paper+polymer" target="_blank" rel="noopener">Read more ↗</a></p></article>
+    <article><h3>Intaglio printing</h3><p>Portraits and key details are printed with ink applied under great pressure, leaving a raised texture you can feel with a fingertip. It requires expensive presses.</p><p class="more"><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Intaglio+(printmaking)" target="_blank" rel="noopener">Read more ↗</a></p></article>
+    <article><h3>Watermarks and security threads</h3><p>A watermark is a lighter or darker image built into the paper that shows against light. A security thread is a strip embedded in or woven through the note, often with tiny text, visible when held to the light.</p><p class="more"><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Security+thread+banknote" target="_blank" rel="noopener">Read more ↗</a></p></article>
+    <article><h3>Colour-shifting ink and foils</h3><p>Some numerals change colour as the note is tilted. Holograms and metallic foil patches shift in appearance and are very hard to reproduce.</p><p class="more"><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Optically+variable+ink" target="_blank" rel="noopener">Read more ↗</a></p></article>
+    <article><h3>Microprinting and UV features</h3><p>Text too small for ordinary printers appears sharp on a real note and blurry on a copy. Many notes also have fibres or printed areas that glow under ultraviolet light.</p><p class="more"><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Microprinting" target="_blank" rel="noopener">Read more ↗</a></p></article>
+    <article><h3>Copier and software defences</h3><p>Many notes contain a small ring pattern known as the EURion constellation, which some copiers and image software recognise and refuse to process.</p><p class="more"><a class="hist" href="https://en.wikipedia.org/w/index.php?search=EURion+constellation" target="_blank" rel="noopener">Read more ↗</a></p></article>
+    <article><h3>Tactile marks and regular redesigns</h3><p>Raised marks help blind and partially sighted users. Central banks also redesign notes every so often so counterfeiters have to start over.</p><p class="more"><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Banknote+tactile+features" target="_blank" rel="noopener">Read more ↗</a></p></article>
+  </div>
+  <p class="note">Public-education advice from the European Central Bank is "feel, look, tilt": feel the paper and raised print, look at the watermark and thread against the light, tilt the note to see the colour change.</p>
+
+  <h2>Learn more</h2>
+  <ul class="links"><li><a class="hist" href="https://www.bankofcanada.ca/banknotes/security-features/" target="_blank" rel="noopener">Bank of Canada: banknote security features ↗</a></li><li><a class="hist" href="https://www.ecb.europa.eu/euro/banknotes/security/html/index.en.html" target="_blank" rel="noopener">European Central Bank: euro banknote security features ↗</a></li><li><a class="hist" href="https://www.uscurrency.gov/" target="_blank" rel="noopener">US Currency Education Program ↗</a></li><li><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Security+features+of+banknotes" target="_blank" rel="noopener">Wikipedia: Security features of banknotes ↗</a></li><li><a class="hist" href="https://en.wikipedia.org/wiki/Counterfeit_money" target="_blank" rel="noopener">Wikipedia: Counterfeit money ↗</a></li></ul>
+</section>
+
+<!-- ========== MARKED MONEY ========== -->
+<section id="marked" class="view prose" hidden>
+  <h1>Marked money</h1>
+  <p class="lead">Marked money is currency that has been deliberately stamped, stained, recorded or tagged so it can be identified or tracked.</p>
+  <div class="cards">
+    <article><h3>Recorded serial numbers</h3><p>The simplest marking is writing down serial numbers. Police have long used lists of recorded bills in ransom payments and sting operations, and banks keep bait packs.</p><p class="more"><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Serial+number+banknote" target="_blank" rel="noopener">Read more ↗</a></p></article>
+    <article><h3>Bait money</h3><p>Banks can keep a stack of bills whose serial numbers are logged, handed over during a robbery so any later appearance of those notes can be traced.</p><p class="more"><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Bait+money" target="_blank" rel="noopener">Read more ↗</a></p></article>
+    <article><h3>Dye packs</h3><p>A dye pack is hidden in a bundle of cash and activated when it leaves the bank. It later releases coloured dye (and a tear-gas-like irritant in some designs), staining the notes and the thief and making the money hard to spend.</p><p class="more"><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Dye+pack" target="_blank" rel="noopener">Read more ↗</a></p></article>
+    <article><h3>Invisible tags</h3><p>Investigators may treat bills with ultraviolet-fluorescent powder or chemical taggants that transfer to hands and surfaces and can be revealed with a UV lamp or lab test.</p><p class="more"><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Ultraviolet+fluorescence+currency+tracing" target="_blank" rel="noopener">Read more ↗</a></p></article>
+    <article><h3>Wartime overprints</h3><p>In 1942 the US issued Hawaii-overprinted notes so that, if Japan captured the islands, the money could be declared worthless. Yellow-seal notes were issued for forces in North Africa for similar reasons.</p><p class="more"><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Hawaii+overprint+note" target="_blank" rel="noopener">Read more ↗</a></p></article>
+    <article><h3>Counterstamps and chop marks</h3><p>Foreign silver dollars were sometimes counterstamped to legalise them locally, as with the Bank of England's 1797 counterstamped Spanish dollars. In Asian trade, merchants stamped "chop marks" on coins to vouch for their silver content.</p><p class="more"><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Chopmark" target="_blank" rel="noopener">Read more ↗</a></p></article>
+    <article><h3>Cancelled and specimen notes</h3><p>Notes used for training or display can be overprinted "SPECIMEN" or punched with holes so they cannot be spent. Withdrawn series are sometimes cancelled the same way.</p><p class="more"><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Specimen+banknote" target="_blank" rel="noopener">Read more ↗</a></p></article>
+    <article><h3>Collector tracking</h3><p>Hobby projects such as Where's George? let people log US bill serial numbers to see how far notes travel. That is marking for fun, with no legal purpose.</p><p class="more"><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Where%27s+George?" target="_blank" rel="noopener">Read more ↗</a></p></article>
+  </div>
+  <p class="note">Law varies by country. Defacing or marking currency can be a crime in some places, so these methods are for banks, police and authorities, not something to try with your own cash. Counterfeit-detector pens use iodine, which reacts with the starch in ordinary paper; they are only a first check and a real note can still fail other tests.</p>
+
+  <h2>Learn more</h2>
+  <ul class="links"><li><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Marked+money" target="_blank" rel="noopener">Wikipedia: Marked money ↗</a></li><li><a class="hist" href="https://www.wheresgeorge.com/" target="_blank" rel="noopener">Where's George? (track US bills) ↗</a></li><li><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Bait+money" target="_blank" rel="noopener">Wikipedia: Bait money ↗</a></li><li><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Dye+pack+bank" target="_blank" rel="noopener">Wikipedia: Dye pack ↗</a></li></ul>
+</section>
+
+<!-- ========== MONEY-MAKING ========== -->
+<section id="making" class="view prose" hidden>
+  <h1>Money-making</h1>
+  <p class="lead">Governments make cash in mints (coins) and security printers (banknotes). The state-owned and private makers are commissioned by the central bank or treasury.</p>
+
+  <h2>How a coin is made</h2>
+  <ol class="steps">
+    <li><b>Metal strip.</b> Alloy is cast and rolled into long strips of exact thickness.</li>
+    <li><b>Blanking.</b> A press punches round blanks from the strip; the leftover web is melted and reused.</li>
+    <li><b>Annealing and washing.</b> Blanks are heated to soften them, then cleaned and polished.</li>
+    <li><b>Upsetting.</b> A rolling machine raises a rim on each blank, which protects the design from wear.</li>
+    <li><b>Striking.</b> Blanks are struck between two steel dies under tons of force, printing both sides at once while a collar forms the edge, ridges included.</li>
+    <li><b>Inspection and counting.</b> Coins are checked by machine and by eye, then counted and bagged.</li>
+  </ol>
+
+  <h2>How a banknote is made</h2>
+  <ol class="steps">
+    <li><b>Substrate.</b> Cotton paper with watermark and thread, or polymer film with a coating.</li>
+    <li><b>Background printing.</b> Offset presses lay down the fine colour patterns.</li>
+    <li><b>Intaglio printing.</b> Engraved plates print the raised portrait and numerals.</li>
+    <li><b>Foils and coatings.</b> Holograms or patches are applied and the surface is varnished for durability.</li>
+    <li><b>Numbering.</b> Serial numbers are printed last by letterpress.</li>
+    <li><b>Cutting and inspection.</b> Large sheets are cut, inspected automatically, packed and shipped to the central bank.</li>
+  </ol>
+
+  <h2>Materials</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Item</th><th>Typical materials</th></tr></thead>
+    <tbody>
+      <tr><td>Low-value coins</td><td>Copper-plated zinc (US cent), copper-plated or nickel-plated steel (UK, Canada, euro cents), brass or aluminium-bronze alloys</td></tr>
+      <tr><td>Mid and high-value coins</td><td>Cupronickel (copper and nickel), nickel brass, and bimetallic combinations</td></tr>
+      <tr><td>Collector and bullion coins</td><td>Gold, silver, platinum</td></tr>
+      <tr><td>Paper banknotes</td><td>Cotton or cotton-linen paper, security inks</td></tr>
+      <tr><td>Polymer banknotes</td><td>Biaxially oriented polypropylene film with coatings</td></tr>
+    </tbody></table></div>
+
+  <h2>Cost and seigniorage</h2>
+  <p>Seigniorage is the profit when the face value of money is higher than the cost to produce it. Cheap, large banknotes bring a big margin. Small coins can cost more than they are worth: the US cent and nickel have been costing the Mint more than face value for years, which is one reason Canada stopped distributing its penny in 2012. Banknotes cost only a few cents to print, with higher-denomination notes costing somewhat more because of added security. Polymer costs more upfront but lasts several times longer than paper, and heavily used low-value notes wear out fastest.</p>
+
+  <h2>Who makes it</h2>
+  <p>Examples include the US Mint and the Bureau of Engraving and Printing, the Royal Mint, the Royal Canadian Mint, the Canadian Bank Note Company, and private firms such as De La Rue, Giesecke+Devrient and Crane Currency, which print for many countries.</p>
+  <p class="note">Production figures change every year. Check the mint or central bank for current numbers.</p>
+
+  <h2>Learn more</h2>
+  <ul class="links"><li><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Mint+(facility)" target="_blank" rel="noopener">Wikipedia: Mint (facility) ↗</a></li><li><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Coining+(metalworking)" target="_blank" rel="noopener">Wikipedia: Coining (metalworking) ↗</a></li><li><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Banknote+printing" target="_blank" rel="noopener">Wikipedia: Banknote printing ↗</a></li><li><a class="hist" href="https://en.wikipedia.org/wiki/Seigniorage" target="_blank" rel="noopener">Wikipedia: Seigniorage ↗</a></li><li><a class="hist" href="https://en.wikipedia.org/w/index.php?search=Security+printing" target="_blank" rel="noopener">Wikipedia: Security printing ↗</a></li><li><a class="hist" href="https://en.wikipedia.org/w/index.php?search=List+of+mints" target="_blank" rel="noopener">Wikipedia: List of mints ↗</a></li></ul>
+</section>
+</main>
+
+<footer>
+  <p>WORLD MONEY ATLAS</p>
+  <small>All pictures are illustrations drawn by this site, not the real artwork. Denomination lists and circulation status must be checked against the issuing authorities. This catalogue is a work in progress. <a href="privacy.html">Privacy Policy</a></small>
+</footer>
+
+<script src="data.js"></script>
+<script src="data-more.js"></script>
+<script src="data-extra.js"></script>
+<script src="data-fix.js"></script>
+<script src="data-links.js"></script><script src="data-bnws.js"></script>
+<script src="data-commem.js"></script>
+<script src="data-commem-ca.js"></script><script src="data-commem-ca2.js"></script>
+<script src="data-design.js"></script>
+<script src="data-subjects.js"></script>
+<script src="folders.js"></script>
+<script src="motifs.js"></script><script src="illustrate.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
