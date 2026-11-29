@@ -130,6 +130,7 @@
     var html = '<p class="kicker">Country</p><h2>' + nameOf(selected) + "</h2>";
     if (!h) { panel.innerHTML = html + '<p class="muted">No currency history has been added for this place yet.</p>'; return; }
     html += '<div class="now"><span class="muted">In ' + year + ":</span> " + (now ? "<b>" + now[0] + "</b>" : "<b>no data</b>") + "</div>";
+    html += '<p><button type="button" class="btn primary show-money">Show the money</button></p>';
     html += '<ol class="ctimeline">';
     h.slice().reverse().forEach(function (e) {
       var col = GLOBE_SHARED[e[3]] ? GLOBE_SHARED[e[3]][0] : PALETTE[hash(e[3]) % PALETTE.length]; /* panel keeps the currency's own colour */
@@ -162,7 +163,65 @@
     d3.transition().duration(900).tween("rotate", function () { return function (t) { projection.rotate(interp(t)); draw(); }; });
   }
 
-  function select(f, fly) { selected = f; renderPanel(); draw(); if (f && fly) flyTo(f); }
+  function select(f, fly) { selected = f; renderPanel(); draw(); if (f && fly) flyTo(f); if (f && historyOf(f)) openMoney(f); }
+
+  // ----- money window -----
+  var modal = document.getElementById("money-modal");
+  var modalBody = document.getElementById("money-body");
+  var lastFocus = null;
+  function findCurrency(code) {
+    var list = [];
+    if (typeof CURRENCIES !== "undefined") list = list.concat(CURRENCIES);
+    if (typeof HISTORIC !== "undefined") list = list.concat(HISTORIC);
+    for (var i = 0; i < list.length; i++) if (list[i].c === code) return list[i];
+    return null;
+  }
+  function sideHTML(c, kind, v, side) {
+    var rel = (typeof folderName === "function" ? folderName(c) : c.c) + "/" + (kind === "note" ? "Banknotes" : "Coins") + "/" + v + "-" + side + ".png";
+    if (typeof AI_IMAGES !== "undefined" && AI_IMAGES.has(rel)) {
+      return '<img loading="lazy" alt="' + side + '" src="images-ai/' + rel.split("/").map(encodeURIComponent).join("/") + '">';
+    }
+    try { return illustrate(c, kind, v, side).svg; } catch (err) { return '<div class="noart">' + v + "</div>"; }
+  }
+  function denomCards(c, kind, values) {
+    return values.map(function (v) {
+      var label = typeof denomLabel === "function" ? denomLabel(c, v) : v;
+      return '<figure class="money-card ' + kind + '"><div class="faces"><div>' + sideHTML(c, kind, v, "front") + "<small>Front</small></div><div>" +
+        sideHTML(c, kind, v, "back") + "<small>Back</small></div></div><figcaption>" + label + "</figcaption></figure>";
+    }).join("");
+  }
+  function renderMoney(f, entry) {
+    var h = historyOf(f), c = findCurrency(entry[3]);
+    var chips = h.slice().reverse().map(function (e, i) {
+      return '<button type="button" class="mchip' + (e === entry ? " on" : "") + '" data-i="' + (h.length - 1 - i) + '">' + e[0] + ' <span>' + fmtRange(e) + "</span></button>";
+    }).join("");
+    var html = '<div class="money-head"><div><p class="kicker">Money of</p><h2 id="money-title">' + nameOf(f) + '</h2></div><button type="button" class="money-close" aria-label="Close">×</button></div>' +
+      '<div class="mchips" role="tablist" aria-label="Currencies used">' + chips + "</div>" +
+      '<div class="money-sub"><b>' + entry[0] + "</b> · " + fmtRange(entry) + (entry[2] == null ? ' <span class="tag cur">In use</span>' : ' <span class="tag old">Former</span>') + "</div>";
+    var hasArt = c && ((c.notes && c.notes.length) || (c.coins && c.coins.length));
+    if (hasArt) {
+      if (c.notes && c.notes.length) html += "<h3>Banknotes</h3><div class=\"money-grid notes\">" + denomCards(c, "note", c.notes) + "</div>";
+      if (c.coins && c.coins.length) html += "<h3>Coins</h3><div class=\"money-grid coins\">" + denomCards(c, "coin", c.coins) + "</div>";
+      html += '<p class="muted fine">Pictures are illustrations, not the real artwork.</p>';
+    } else {
+      html += '<div class="money-empty"><p>Pictures of this currency are coming soon.</p><p class="muted">Pick another currency above, or read about it on <a class="hist" target="_blank" rel="noopener" href="https://en.wikipedia.org/w/index.php?search=' + encodeURIComponent(entry[0]) + '">Wikipedia ↗</a>.</p></div>';
+    }
+    modalBody.innerHTML = html;
+    modalBody.querySelector(".money-close").addEventListener("click", closeMoney);
+    modalBody.querySelectorAll(".mchip").forEach(function (b) { b.addEventListener("click", function () { renderMoney(f, h[+b.dataset.i]); }); });
+  }
+  function openMoney(f) {
+    var h = historyOf(f); if (!h) return;
+    var entry = currencyAt(f, year) || h[h.length - 1];
+    lastFocus = document.activeElement;
+    renderMoney(f, entry);
+    modal.hidden = false; document.body.classList.add("modal-open");
+    var btn = modalBody.querySelector(".money-close"); if (btn) btn.focus();
+  }
+  function closeMoney() { modal.hidden = true; document.body.classList.remove("modal-open"); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  modal.addEventListener("click", function (ev) { if (ev.target === modal) closeMoney(); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !modal.hidden) closeMoney(); });
+  panel.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest(".show-money") && selected) openMoney(selected); });
 
   // ----- interaction -----
   var dragStart = null, moved = false;
