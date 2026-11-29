@@ -30,8 +30,17 @@
     return null;
   }
 
+  // sets shown as tabs (commemoratives are linked to their own page instead)
   function available(code) {
-    return SETS.filter(function (s) { return folderFor(s[0], code); });
+    return SETS.filter(function (s) { return s[0] !== "commem" && folderFor(s[0], code); });
+  }
+
+  // link to this currency's commemoratives on the Commemorative designs page ("" if none)
+  function commemLink(code) {
+    var n = count("commem", code);
+    if (!n) return "";
+    var key = ALIAS[code] || code;
+    return '<a class="commem-link" href="commemorative.html#' + encodeURIComponent(key) + '">Commemorative coins and notes <span>' + n + "</span> →</a>";
   }
 
   function count(set, code) {
@@ -77,5 +86,14 @@
     }).join("");
   }
 
-  window.WMAExtra = { SETS: SETS, load: load, available: available, count: count, render: render };
+  // every currency folder that has a set, as [code, name, count]
+  function list(set) {
+    var t = window.EXTRA_IMAGES && window.EXTRA_IMAGES[set]; if (!t) return [];
+    return Object.keys(t).map(function (f) {
+      var sp = f.indexOf(" ");
+      return [f.slice(0, sp), f.slice(sp + 1), t[f].reduce(function (n, g) { return n + g[2].length; }, 0)];
+    }).sort(function (a, b) { return a[1].localeCompare(b[1]); });
+  }
+
+  window.WMAExtra = { SETS: SETS, load: load, available: available, count: count, render: render, commemLink: commemLink, list: list, folderFor: folderFor };
 })();

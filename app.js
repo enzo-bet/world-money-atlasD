@@ -118,6 +118,7 @@ function renderPanel() {
     ${c.u ? `<p class="warn">Denominations are from general knowledge and have not been checked against the issuing central bank. They may be incomplete or out of date.</p>` : ""}
     <p class="plinks"><span class="plabel">Learn more</span><a href="${wiki(c.w || c.n)}" target="_blank" rel="noopener" title="History on Wikipedia">Wikipedia</a>${abanknoteLink(c) ? `<a href="${abanknoteLink(c)}" target="_blank" rel="noopener" title="Banknotes on ABanknote">ABanknote</a>` : ""}<a href="https://en.numista.com/catalogue/index.php?r=${encodeURIComponent(c.n)}" target="_blank" rel="noopener" title="Coins and notes on Numista">Numista</a>${bnwsLinks(c)}<a href="${gUrl(c.n + ' currency coins banknotes')}" target="_blank" rel="noopener" title="Search Google" aria-label="Search Google for ${c.n}">Google</a></p>
     ${c.tags.length ? `<p class="tags">${c.tags.map(t => `<span>${t}</span>`).join("")}</p>` : ""}
+    <div id="commemlink"></div>
     <div class="settabs" id="settabs" hidden></div>
     <div class="seg">
       ${[["", "All"], ["coin", "Coins"], ["note", "Banknotes"]].map(([v, t]) =>
@@ -144,7 +145,8 @@ function renderPanel() {
   // tabs for older designs, commemoratives, variants and so on
   if (typeof WMAExtra !== "undefined") WMAExtra.load(() => {
     if (selected !== c) return;
-    const sets = WMAExtra.available(c.c), tabs = p.querySelector("#settabs");
+    const sets = WMAExtra.available(c.c), tabs = p.querySelector("#settabs"), cl = p.querySelector("#commemlink");
+    if (cl) cl.innerHTML = WMAExtra.commemLink(c.c);
     if (!sets.length || !tabs) return;
     const former = c.status === "former", hasFormerSet = sets.some(s => s[0] === "former");
     if (!setTab && !setTabChosen && (!hasOwn || (former && hasFormerSet))) { setTab = former && hasFormerSet ? "former" : sets[0][0]; setTabChosen = true; renderPanel(); return; }

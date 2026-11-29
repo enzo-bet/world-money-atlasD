@@ -203,6 +203,7 @@
     var html = '<div class="money-head"><div><p class="kicker">Money of</p><h2 id="money-title">' + nameOf(f) + '</h2></div><button type="button" class="money-close" aria-label="Close">×</button></div>' +
       '<div class="mchips" role="tablist" aria-label="Currencies used">' + chips + "</div>" +
       '<div class="money-sub"><b>' + entry[0] + "</b> · " + fmtRange(entry) + (entry[2] == null ? ' <span class="tag cur">In use</span>' : ' <span class="tag old">Former</span>') + "</div>";
+    if (typeof WMAExtra !== "undefined" && window.EXTRA_IMAGES) html += WMAExtra.commemLink(entry[3]);
     if (sets.length) {
       var tabList = (hasOwn ? [["", isFormer ? "Overview" : "Current"]] : []).concat(sets);
       html += '<div class="settabs">' + tabList.map(function (s) {
