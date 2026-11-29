@@ -72,7 +72,14 @@
     document.body.appendChild(s);
   }
 
+  function protectBrand() {
+    /* keep the site name "World Money Atlas" untranslated */
+    var els = document.querySelectorAll(".logo, .site-footer .brand, .site-footer .legal span:first-child");
+    for (var i = 0; i < els.length; i++) { els[i].classList.add("notranslate"); els[i].setAttribute("translate", "no"); }
+  }
+
   function start() {
+    protectBrand();
     buildMenu();
     if (current() !== "en") loadTranslator();
   }
