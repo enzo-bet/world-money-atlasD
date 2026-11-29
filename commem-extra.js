@@ -5,7 +5,27 @@
   var $ = function (s) { return document.querySelector(s); };
   var listEl = $("#cm-cur-list"), body = $("#xc-body"), jump = $("#cm-jump");
   if (!listEl || !body || typeof WMAExtra === "undefined") return;
-  var kind = "", query = "", curQuery = "", data = [];
+  var kind = "", query = "", curQuery = "", data = [], yFrom = 0, yTo = 0;
+  var fromEl = $("#cm-from"), toEl = $("#cm-to"), clearEl = $("#cm-date-clear"), decEl = $("#cm-decades");
+  function yearOf(label) { var m = String(label).match(/^(\d{4})(?!\d)/); return m ? +m[1] : 0; }
+  function inRange(y) { return (!yFrom && !yTo) || (y && (!yFrom || y >= yFrom) && (!yTo || y <= yTo)); }
+
+  // year choices for the date picker, from the currency on screen
+  function renderDates(groups) {
+    var ys = {};
+    groups.forEach(function (g) { g[2].forEach(function (it) { var y = yearOf(it[0]); if (y) ys[y] = 1; }); });
+    var list = Object.keys(ys).map(Number).sort(function (a, b) { return a - b; });
+    if (yFrom && !ys[yFrom]) list.push(yFrom); if (yTo && !ys[yTo]) list.push(yTo);
+    list = list.filter(function (y, i, a) { return a.indexOf(y) === i; }).sort(function (a, b) { return a - b; });
+    var opts = function (sel) { return '<option value="">Any</option>' + list.map(function (y) { return "<option" + (y === sel ? " selected" : "") + ">" + y + "</option>"; }).join(""); };
+    fromEl.innerHTML = opts(yFrom); toEl.innerHTML = opts(yTo);
+    clearEl.hidden = !yFrom && !yTo;
+    var decs = list.map(function (y) { return Math.floor(y / 10) * 10; }).filter(function (d, i, a) { return a.indexOf(d) === i; });
+    decEl.innerHTML = decs.length > 1 ? decs.map(function (d) {
+      var on = yFrom === d && yTo === d + 9;
+      return '<button type="button" class="' + (on ? "on" : "") + '" data-d="' + d + '">' + d + "s</button>";
+    }).join("") : "";
+  }
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); }
   function current() { return decodeURIComponent((location.hash || "").slice(1)).toUpperCase(); }
@@ -32,14 +52,16 @@
     var folder = WMAExtra.folderFor("commem", code), groups = window.EXTRA_IMAGES.commem[folder] || [];
     var q = query.toLowerCase();
     var shown = groups.map(function (g, i) {
-      var items = g[2].filter(function (it) { return !q || (it[0] + " " + g[1]).toLowerCase().indexOf(q) >= 0; });
+      var items = g[2].filter(function (it) { return inRange(yearOf(it[0])) && (!q || (it[0] + " " + g[1]).toLowerCase().indexOf(q) >= 0); });
       return { k: g[0], series: g[1], items: items, id: slug(g[1] || (g[0] === "n" ? "banknotes" : "coins"), i) };
     }).filter(function (g) { return g.items.length && (!kind || (kind === "note" ? g.k === "n" : g.k === "c")); })
       .sort(function (a, b) { return a.k === b.k ? 0 : a.k === "n" ? -1 : 1; });
     var n = shown.reduce(function (s, g) { return s + g.items.length; }, 0);
     $("#xc-title").textContent = pick[1];
     $("#cm-kicker").textContent = code + " · commemoratives";
-    $("#cm-sub").textContent = n + (n === 1 ? " issue" : " issues") + " in " + shown.length + (shown.length === 1 ? " series" : " series") + (q ? ' matching "' + query + '"' : "");
+    var dates = yFrom && yTo ? (yFrom === yTo ? " from " + yFrom : " from " + yFrom + " to " + yTo) : yFrom ? " from " + yFrom + " on" : yTo ? " up to " + yTo : "";
+    $("#cm-sub").textContent = n + (n === 1 ? " issue" : " issues") + " in " + shown.length + " series" + dates + (q ? ' matching "' + query + '"' : "");
+    renderDates(groups);
     jump.innerHTML = shown.length > 1 ? shown.map(function (g) {
       return '<a href="#' + g.id + '" data-id="' + g.id + '">' + esc(g.series || (g.k === "n" ? "Banknotes" : "Coins")) + " <span>" + g.items.length + "</span></a>";
     }).join("") : "";
@@ -53,7 +75,7 @@
       }).join("");
       return '<details class="xseries cm-series" id="' + g.id + '"' + (gi < 4 || q ? " open" : "") + '><summary><span class="xkind">' + (g.k === "n" ? "Banknotes" : "Coins") + "</span> " +
         esc(g.series || "") + ' <span class="xcount">' + g.items.length + "</span></summary><div class=\"cm-grid " + (g.k === "n" ? "notes" : "coins") + '">' + cards + "</div></details>";
-    }).join("") || '<p class="muted cm-empty">Nothing matches. Try another word, or switch between coins and banknotes.</p>';
+    }).join("") || '<p class="muted cm-empty">Nothing matches. Try another word or date, or switch between coins and banknotes.</p>';
     renderList();
     if (scroll) $("#illustrated").scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -70,6 +92,14 @@
   });
   $("#cm-search").addEventListener("input", function () { query = this.value.trim(); renderMain(false); });
   $("#cm-cur-search").addEventListener("input", function () { curQuery = this.value.trim(); renderList(); });
+  function setDates(a, b) { if (a && b && a > b) { var t = a; a = b; b = t; } yFrom = a; yTo = b; renderMain(false); }
+  fromEl.addEventListener("change", function () { setDates(+this.value || 0, yTo); });
+  toEl.addEventListener("change", function () { setDates(yFrom, +this.value || 0); });
+  clearEl.addEventListener("click", function () { setDates(0, 0); });
+  decEl.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-d]"); if (!b) return;
+    var d = +b.dataset.d; if (yFrom === d && yTo === d + 9) setDates(0, 0); else setDates(d, d + 9);
+  });
 
   // enlarge a coin or note
   var lb = $("#cm-lightbox");

@@ -32,7 +32,14 @@
       <div class="cm-tools">
         <div class="seg" id="cm-kind"><button type="button" data-k="" class="on">All</button><button type="button" data-k="coin">Coins</button><button type="button" data-k="note">Banknotes</button></div>
         <input id="cm-search" type="search" placeholder="Search this currency…" aria-label="Search commemoratives">
+        <div class="cm-date" role="group" aria-label="Issue date">
+          <span class="cm-date-ic" aria-hidden="true">📅</span>
+          <label>From <select id="cm-from" aria-label="From year"><option value="">Any</option></select></label>
+          <label>to <select id="cm-to" aria-label="To year"><option value="">Any</option></select></label>
+          <button type="button" id="cm-date-clear" class="cm-date-clear" hidden aria-label="Clear dates">×</button>
+        </div>
       </div>
+      <div class="cm-decades" id="cm-decades" aria-label="Jump to a decade"></div>
     </div>
     <nav id="cm-jump" class="cm-jump" aria-label="Jump to a series"></nav>
     <div id="xc-body" class="cm-body"></div>

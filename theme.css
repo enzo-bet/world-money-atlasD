@@ -197,6 +197,16 @@ font[style]{background:none!important;box-shadow:none!important}
 .cm-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .cm-tools .seg{margin:0}
 .cm-tools input{min-width:220px}
+.cm-date{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;border:1px solid var(--border);border-radius:10px;font-size:13px;color:var(--muted)}
+.cm-date label{display:flex;align-items:center;gap:5px}
+.cm-date select{padding:5px 6px;min-width:0}
+.cm-date-clear{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;padding:0 4px}
+.cm-date-clear:hover{color:var(--text)}
+.cm-decades{display:flex;gap:6px;overflow-x:auto;padding:10px 0 0;scrollbar-width:thin}
+.cm-decades:empty{display:none}
+.cm-decades button{flex:0 0 auto;padding:4px 10px;border:1px solid var(--border);border-radius:999px;background:none;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer}
+.cm-decades button:hover{color:var(--text);border-color:var(--gold)}
+.cm-decades button.on{background:var(--gold);border-color:var(--gold);color:#1a1405;font-weight:600}
 .cm-jump{display:flex;gap:6px;overflow-x:auto;padding:12px 0 6px;scrollbar-width:thin}
 .cm-jump a{flex:0 0 auto;padding:5px 11px;border:1px solid var(--border);border-radius:999px;color:var(--muted);font-size:12.5px;text-decoration:none;white-space:nowrap}
 .cm-jump a span{color:var(--gold);margin-left:3px}
