@@ -8,6 +8,40 @@
   var kind = "", query = "", curQuery = "", data = [], yFrom = 0, yTo = 0;
   var fromEl = $("#cm-from"), toEl = $("#cm-to"), clearEl = $("#cm-date-clear"), decEl = $("#cm-decades");
   function yearOf(label) { var m = String(label).match(/^(\d{4})(?!\d)/); return m ? +m[1] : 0; }
+  // Denomination read from the issue label, or from its series name ("2 euro commemoratives", "Australian $1 ...")
+  var den = "", denEl = $("#cm-dens");
+  var SUB = /^(¢|p|cents?|lipa|sen|centavos?|kopeks?|fen|santims?)$/i;
+  var RX_PRE = /(?:^|[\s(])((?:C|MX|S|N|NZ|A|HK|US)?\$|£|€|¥|₱|₦|₪|₩|₭|֏|₸|₽|RM|Rp|Rs\.?|Nu\.|Dhs|QR|Q|G)\s?(\d[\d,.]*)/;
+  var RX_SUF = /(?:^|[\s(])(\d[\d,.]*)\s?(¢|p|Kč|Ft|DA|zł|złot[ey]ch|złote?|Δρχ|lei|leu|leva|lev|kuna|kune|lipa|som|riels?|baht|riyals?|manat|pesos?|reais|real|yen|euros?|dollars?|piso|dirhams?|rupees?|cents?|kip|won|₸|₽|kr|francs?|shillings?|rand|naira|tenge|forint|drachma[es]?)(?=$|[\s,;:)–-])/i;
+  // coins named by a word instead of a number
+  var WORDS = [[/\bdouble eagle\b/i, 20, "$20 (double eagle)"], [/\bquarter eagle\b/i, 2.5, "$2.50 (quarter eagle)"], [/\bhalf eagle\b/i, 5, "$5 (half eagle)"],
+    [/\beagle\b/i, 10, "$10 (eagle)"], [/\bhalf[ -]dollars?\b/i, 0.5, "50¢"], [/\bfifty[ -]cents?\b/i, 0.5, "50¢"], [/\bquarters?\b/i, 0.25, "25¢"], [/\bdimes?\b/i, 0.1, "10¢"],
+    [/\bnickels?\b/i, 0.05, "5¢"], [/\b(penny|pennies|one cent)\b/i, 0.01, "1¢"], [/\btwo pounds?\b/i, 2, "£2"], [/\bone pound\b/i, 1, "£1"],
+    [/\bcrown\b/i, 0.25, "Crown (25p)"], [/\btwo dollars?\b|\btoonie\b/i, 2, "$2"], [/\b(one dollar|loonie|dollars?)\b/i, 1, "$1"]];
+  function num(s) { s = s.replace(/[.,]+$/, ""); if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ""); return parseFloat(s.replace(/,/g, "")); }
+  function denFrom(t) {
+    var m = t.match(RX_PRE), v, txt;
+    if (m) { v = num(m[2]); txt = m[1] + (m[1].length > 1 && /[a-z.]$/i.test(m[1]) ? " " : "") + m[2].replace(/[.,-]+$/, ""); }
+    else if ((m = t.match(RX_SUF)) && !(/^(1[7-9]|20)\d\d$/.test(m[1]) && /^(dollars?|euros?|pesos?)$/i.test(m[2]))) {
+      v = num(m[1]); txt = m[1].replace(/[.,]+$/, "") + (/^(¢|p)$/i.test(m[2]) ? "" : " ") + m[2]; if (SUB.test(m[2])) v = v / 100;
+    } else {
+      for (var i = 0; i < WORDS.length; i++) if (WORDS[i][0].test(t)) { v = WORDS[i][1]; txt = WORDS[i][2]; break; }
+    }
+    return v > 0 && isFinite(v) ? { v: v, t: txt } : null;
+  }
+  function denOf(label, series) {
+    return denFrom(String(label).replace(/^\d{4}\s+/, "")) || denFrom(String(series || ""));
+  }
+  function denKey(d) { return d ? String(+d.v.toFixed(4)) : "none"; }
+  function renderDens(counts) {
+    var keys = Object.keys(counts).sort(function (a, b) { return a === "none" ? 1 : b === "none" ? -1 : a - b; });
+    if (den && !counts[den]) keys.push(den);
+    if (keys.length < 2 && !den) { denEl.innerHTML = ""; return; }
+    denEl.innerHTML = '<span class="cm-dens-lbl">Denomination</span><button type="button" data-v=""' + (den ? "" : ' class="on"') + ">All</button>" + keys.map(function (k) {
+      var c = counts[k] || { n: 0, t: "" };
+      return '<button type="button" data-v="' + k + '"' + (den === k ? ' class="on"' : "") + ">" + esc(k === "none" ? "Not stated" : c.t || k) + " <span>" + c.n + "</span></button>";
+    }).join("");
+  }
   function inRange(y) { return (!yFrom && !yTo) || (y && (!yFrom || y >= yFrom) && (!yTo || y <= yTo)); }
 
   // year choices for the date picker, from the currency on screen
@@ -51,8 +85,15 @@
     if (!pick) { pick = data[0]; if (!pick) return; history.replaceState(null, "", "#" + pick[0]); code = pick[0]; }
     var folder = WMAExtra.folderFor("commem", code), groups = window.EXTRA_IMAGES.commem[folder] || [];
     var q = query.toLowerCase();
+    var dcounts = {};
     var shown = groups.map(function (g, i) {
-      var items = g[2].filter(function (it) { return inRange(yearOf(it[0])) && (!q || (it[0] + " " + g[1]).toLowerCase().indexOf(q) >= 0); });
+      var okKind = !kind || (kind === "note" ? g[0] === "n" : g[0] === "c");
+      var items = g[2].filter(function (it) {
+        if (!inRange(yearOf(it[0])) || (q && (it[0] + " " + g[1]).toLowerCase().indexOf(q) < 0)) return false;
+        var d = denOf(it[0], g[1]), k = denKey(d);
+        if (okKind) { var c = dcounts[k] || (dcounts[k] = { n: 0, t: d ? d.t : "" }); c.n++; }
+        return !den || k === den;
+      });
       return { k: g[0], series: g[1], items: items, id: slug(g[1] || (g[0] === "n" ? "banknotes" : "coins"), i) };
     }).filter(function (g) { return g.items.length && (!kind || (kind === "note" ? g.k === "n" : g.k === "c")); })
       .sort(function (a, b) { return a.k === b.k ? 0 : a.k === "n" ? -1 : 1; });
@@ -62,6 +103,7 @@
     var dates = yFrom && yTo ? (yFrom === yTo ? " from " + yFrom : " from " + yFrom + " to " + yTo) : yFrom ? " from " + yFrom + " on" : yTo ? " up to " + yTo : "";
     $("#cm-sub").textContent = n + (n === 1 ? " issue" : " issues") + " in " + shown.length + " series" + dates + (q ? ' matching "' + query + '"' : "");
     renderDates(groups);
+    renderDens(dcounts);
     jump.innerHTML = shown.length > 1 ? shown.map(function (g) {
       return '<a href="#' + g.id + '" data-id="' + g.id + '">' + esc(g.series || (g.k === "n" ? "Banknotes" : "Coins")) + " <span>" + g.items.length + "</span></a>";
     }).join("") : "";
@@ -96,6 +138,10 @@
   fromEl.addEventListener("change", function () { setDates(+this.value || 0, yTo); });
   toEl.addEventListener("change", function () { setDates(yFrom, +this.value || 0); });
   clearEl.addEventListener("click", function () { setDates(0, 0); });
+  denEl.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-v]"); if (!b) return;
+    den = b.dataset.v === den ? "" : b.dataset.v; renderMain(false);
+  });
   decEl.addEventListener("click", function (e) {
     var b = e.target.closest("button[data-d]"); if (!b) return;
     var d = +b.dataset.d; if (yFrom === d && yTo === d + 9) setDates(0, 0); else setDates(d, d + 9);
@@ -124,6 +170,6 @@
   });
   window.addEventListener("hashchange", function () {
     var h = current(); if (!data.some(function (x) { return x[0] === h; })) return; // series anchors are not currencies
-    query = ""; $("#cm-search").value = ""; renderMain(true);
+    query = ""; den = ""; $("#cm-search").value = ""; renderMain(true);
   });
 })();
