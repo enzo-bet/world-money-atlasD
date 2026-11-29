@@ -194,7 +194,9 @@
     var h = historyOf(f), c = findCurrency(entry[3]);
     var hasOwn = c && ((c.notes && c.notes.length) || (c.coins && c.coins.length));
     var sets = (typeof WMAExtra !== "undefined" && window.EXTRA_IMAGES) ? WMAExtra.available(entry[3]) : [];
-    if (setKey == null) setKey = (!hasOwn && sets.length) ? sets[0][0] : "";
+    var isFormer = entry[2] != null;
+    var hasFormerSet = sets.some(function (s) { return s[0] === "former"; });
+    if (setKey == null) setKey = (isFormer && hasFormerSet) ? "former" : (!hasOwn && sets.length) ? sets[0][0] : "";
     var chips = h.slice().reverse().map(function (e, i) {
       return '<button type="button" class="mchip' + (e === entry ? " on" : "") + '" data-i="' + (h.length - 1 - i) + '">' + e[0] + ' <span>' + fmtRange(e) + "</span></button>";
     }).join("");
@@ -202,7 +204,7 @@
       '<div class="mchips" role="tablist" aria-label="Currencies used">' + chips + "</div>" +
       '<div class="money-sub"><b>' + entry[0] + "</b> · " + fmtRange(entry) + (entry[2] == null ? ' <span class="tag cur">In use</span>' : ' <span class="tag old">Former</span>') + "</div>";
     if (sets.length) {
-      var tabList = (hasOwn ? [["", "Current"]] : []).concat(sets);
+      var tabList = (hasOwn ? [["", isFormer ? "Overview" : "Current"]] : []).concat(sets);
       html += '<div class="settabs">' + tabList.map(function (s) {
         return '<button type="button" data-set="' + s[0] + '" class="' + (setKey === s[0] ? "on" : "") + '">' + s[1] + (s[0] ? " <span>" + WMAExtra.count(s[0], entry[3]) + "</span>" : "") + "</button>";
       }).join("") + "</div>";

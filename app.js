@@ -7,7 +7,7 @@ const ALL = [
   ...CURRENCIES.map(c => ({ tags: [], ...c, ...(META[c.c] || {}), status: "current" })),
   ...HISTORIC.map(h => ({ coins: [], notes: [], y: "", s: "", tags: [], ...h, status: "former" }))
 ];
-let selected = null, typeFilter = "", setTab = "", setTabFor = null;
+let selected = null, typeFilter = "", setTab = "", setTabFor = null, setTabChosen = false;
 const label = denomLabel; // from illustrate.js
 const years = c => c.status === "former"
   ? `${c.since || "?"}–${c.end}` : (c.since ? `since ${c.since}` : "");
@@ -130,7 +130,7 @@ function renderPanel() {
   showWiki(c);
   p.querySelectorAll(".seg button").forEach(b => (b.onclick = () => { typeFilter = b.dataset.t; renderPanel(); }));
   const box = p.querySelector("#denoms");
-  if (c !== setTabFor) { setTab = ""; setTabFor = c; }
+  if (c !== setTabFor) { setTab = ""; setTabFor = c; setTabChosen = false; }
   const hasOwn = (c.notes && c.notes.length) || (c.coins && c.coins.length);
   if (setTab && typeof WMAExtra !== "undefined" && window.EXTRA_IMAGES) {
     box.innerHTML = WMAExtra.render(setTab, c.c, typeFilter);
@@ -146,9 +146,10 @@ function renderPanel() {
     if (selected !== c) return;
     const sets = WMAExtra.available(c.c), tabs = p.querySelector("#settabs");
     if (!sets.length || !tabs) return;
-    if (!setTab && !hasOwn) { setTab = sets[0][0]; renderPanel(); return; }
+    const former = c.status === "former", hasFormerSet = sets.some(s => s[0] === "former");
+    if (!setTab && !setTabChosen && (!hasOwn || (former && hasFormerSet))) { setTab = former && hasFormerSet ? "former" : sets[0][0]; setTabChosen = true; renderPanel(); return; }
     tabs.hidden = false;
-    const list = (hasOwn ? [["", "Current"]] : []).concat(sets.map(s => [s[0], s[1]]));
+    const list = (hasOwn ? [["", former ? "Overview" : "Current"]] : []).concat(sets.map(s => [s[0], s[1]]));
     tabs.innerHTML = list.map(([k, t]) => `<button type="button" data-set="${k}" class="${setTab === k ? "on" : ""}">${t}${k ? ` <span>${WMAExtra.count(k, c.c)}</span>` : ""}</button>`).join("");
     tabs.querySelectorAll("button").forEach(b => (b.onclick = () => { setTab = b.dataset.set; renderPanel(); }));
   });
