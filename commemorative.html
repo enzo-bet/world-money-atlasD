@@ -13,27 +13,47 @@
 <body>
 <header><a class="logo" href="index.html#catalogue"><img class="logo-img" src="logo.svg" alt="" width="90" height="54"> WORLD MONEY <b>ATLAS</b></a>
 <nav><a class="nav-link" href="index.html#catalogue">Catalogue</a><a class="nav-link" href="globe.html">Globe</a><a class="nav-link" href="index.html#calculator">Calculator</a><a class="nav-link on" href="commemorative.html">Commemorative designs</a><a class="nav-link" href="index.html#other">Other money</a><a class="nav-link" href="fictional.html">Fictional money</a><a class="nav-link" href="metals.html">Gold &amp; gems</a><a class="nav-link" href="crypto.html">Digital currencies</a><a class="nav-link" href="index.html#security">Security</a><a class="nav-link" href="index.html#marked">Marked money</a><a class="nav-link" href="index.html#making">Money-making</a><a class="nav-link" href="articles.html">Articles</a></nav></header>
-<main class="view prose">
-<h1>Commemorative designs</h1>
-<p class="lead">Special issues celebrating people, events, anniversaries and national milestones, which you can group by country, currency or denomination. Each group is in date order.</p>
-<div class="status-note"><strong>About the pictures:</strong> they are illustrations drawn by this site, not photos or copies of the real artwork. Where the real colour or metal is known, the illustration uses it. Commemorative issues may circulate as legal tender, be made only for collectors, or be something in between, so check each issue.</div>
-<section id="illustrated" class="xcommem">
-<h2 id="xc-title">Choose a currency</h2>
-<p class="muted">Illustrated commemorative coins and notes, grouped by series. Pick a currency:</p>
-<div id="xc-chips" class="chips xc-chips"></div>
-<div id="xc-body"></div>
+<main class="view commem-view">
+<section class="hero cm-hero">
+  <span class="kicker">Explore</span>
+  <h1>Commemorative designs</h1>
+  <p class="lead">Coins and banknotes issued to celebrate people, events, anniversaries and national milestones. Pick a currency, then browse its series.</p>
+  <div class="cm-stats"><div><b id="cm-n-cur">55</b><span>currencies</span></div><div><b id="cm-n-issues">…</b><span>issues</span></div><div><b id="cm-n-series">…</b><span>series</span></div></div>
 </section>
 
+<section id="illustrated" class="cm-app">
+  <aside class="cm-side" aria-label="Currencies">
+    <input id="cm-cur-search" type="search" placeholder="Find a currency…" aria-label="Find a currency">
+    <nav id="cm-cur-list" class="cm-cur-list"></nav>
+  </aside>
+  <div class="cm-main">
+    <div class="cm-head">
+      <div><p class="kicker" id="cm-kicker">Currency</p><h2 id="xc-title">Choose a currency</h2><p class="muted" id="cm-sub"></p></div>
+      <div class="cm-tools">
+        <div class="seg" id="cm-kind"><button type="button" data-k="" class="on">All</button><button type="button" data-k="coin">Coins</button><button type="button" data-k="note">Banknotes</button></div>
+        <input id="cm-search" type="search" placeholder="Search this currency…" aria-label="Search commemoratives">
+      </div>
+    </div>
+    <nav id="cm-jump" class="cm-jump" aria-label="Jump to a series"></nav>
+    <div id="xc-body" class="cm-body"></div>
+  </div>
+</section>
+
+<div class="status-note"><strong>About the pictures:</strong> they are illustrations, not photos or copies of the real artwork. Commemorative issues may circulate as legal tender, be made only for collectors, or be something in between, so check each issue.</div>
+
+<details class="cm-legacy">
+<summary><span>More details: issue status, descriptions and research links</span><small>Drawn catalogue</small></summary>
 <div class="filters"><label class="groupby">Group by <select id="group"><option value="country">Country</option><option value="currency">Currency</option><option value="denomination">Denomination</option></select></label><input id="search" type="search" placeholder="Search country, event or denomination…">
 <select id="kind"><option value="">Coins and banknotes</option><option>Coin</option><option>Banknote</option></select>
 <select id="status"><option value="">Any status</option><option value="circulating">Circulating / legal tender</option><option value="collector">Collector issue</option><option value="unknown">Status to verify</option></select></div>
 <h2 class="pickttl">Pick a denomination</h2>
-<p class="muted">Tap a coin or note to see only those issues: penny, nickel, dime, quarter, loonie, toonie, banknotes and more.</p>
 <div id="picks" class="picks" aria-label="Pick a denomination"></div>
 <p id="count" class="muted"></p>
 <nav id="jump" class="chips" aria-label="Jump to a group"></nav>
 <div id="groups"></div>
-<p class="note">Canada's commemorative coins (1¢ to $2) are listed in full, plus the US state, America the Beautiful and Native American coins, UK 50p and £2, and a selection of euro 2 coins; other countries are a starter selection. Thousands of commemoratives exist. To add one, copy a line in js/data-commem.js and fill in the country, year, value and a short description.</p>
+</details>
+
+<div id="cm-lightbox" class="cm-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged coin or note"><div class="cm-lb-inner"><button type="button" class="money-close cm-lb-close" aria-label="Close">×</button><div class="cm-lb-faces"></div><p class="cm-lb-cap"></p></div></div>
 </main>
 <footer class="site-footer">
 <div class="fgrid">
