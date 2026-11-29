@@ -7,7 +7,7 @@ const ALL = [
   ...CURRENCIES.map(c => ({ tags: [], ...c, ...(META[c.c] || {}), status: "current" })),
   ...HISTORIC.map(h => ({ coins: [], notes: [], y: "", s: "", tags: [], ...h, status: "former" }))
 ];
-let selected = null, typeFilter = "";
+let selected = null, typeFilter = "", setTab = "", setTabFor = null;
 const label = denomLabel; // from illustrate.js
 const years = c => c.status === "former"
   ? `${c.since || "?"}–${c.end}` : (c.since ? `since ${c.since}` : "");
@@ -18,7 +18,7 @@ function bnwsLinks(c) {
   const list = BNWS[c.status === "current" ? c.c : "*" + c.n] || [];
   const one = list.length === 1;
   const nice = n => n.replace(/\s*\(.*?\)/g, "").toLowerCase().replace(/(^|[\s-])\S/g, m => m.toUpperCase());
-  return list.map(([n, u]) => ` &nbsp;·&nbsp; <a class="hist" href="${u}" target="_blank" rel="noopener">Banknotes on banknote.ws${one ? "" : ": " + nice(n)} ↗</a>`).join("");
+  return list.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener" title="Banknotes on banknote.ws${one ? "" : ": " + nice(n)}">banknote.ws${one ? "" : " · " + nice(n)}</a>`).join("");
 }
 
 function sideBox(c, kind, v, side) {
@@ -116,11 +116,9 @@ function renderPanel() {
     ${c.note ? `<p class="muted">${c.note}</p>` : ""}
     ${c.chk ? `<p class="ok">${c.chk}</p>` : ""}
     ${c.u ? `<p class="warn">Denominations are from general knowledge and have not been checked against the issuing central bank. They may be incomplete or out of date.</p>` : ""}
-    <p><a class="hist" href="${wiki(c.w || c.n)}" target="_blank" rel="noopener">History on Wikipedia ↗</a>
-      ${abanknoteLink(c) ? ` &nbsp;·&nbsp; <a class="hist" href="${abanknoteLink(c)}" target="_blank" rel="noopener">Banknotes on ABanknote ↗</a>` : ""}
-      &nbsp;·&nbsp; <a class="hist" href="https://en.numista.com/catalogue/index.php?r=${encodeURIComponent(c.n)}" target="_blank" rel="noopener">Coins and notes on Numista ↗</a>
-      ${bnwsLinks(c)} &nbsp;·&nbsp; <a class="gbtn" href="${gUrl(c.n + ' currency coins banknotes')}" target="_blank" rel="noopener" title="Search Google" aria-label="Search Google for ${c.n}">G</a></p>
+    <p class="plinks"><span class="plabel">Learn more</span><a href="${wiki(c.w || c.n)}" target="_blank" rel="noopener" title="History on Wikipedia">Wikipedia</a>${abanknoteLink(c) ? `<a href="${abanknoteLink(c)}" target="_blank" rel="noopener" title="Banknotes on ABanknote">ABanknote</a>` : ""}<a href="https://en.numista.com/catalogue/index.php?r=${encodeURIComponent(c.n)}" target="_blank" rel="noopener" title="Coins and notes on Numista">Numista</a>${bnwsLinks(c)}<a href="${gUrl(c.n + ' currency coins banknotes')}" target="_blank" rel="noopener" title="Search Google" aria-label="Search Google for ${c.n}">Google</a></p>
     ${c.tags.length ? `<p class="tags">${c.tags.map(t => `<span>${t}</span>`).join("")}</p>` : ""}
+    <div class="settabs" id="settabs" hidden></div>
     <div class="seg">
       ${[["", "All"], ["coin", "Coins"], ["note", "Banknotes"]].map(([v, t]) =>
         `<button data-t="${v}" class="${typeFilter === v ? "on" : ""}">${t}</button>`).join("")}
@@ -132,11 +130,28 @@ function renderPanel() {
   showWiki(c);
   p.querySelectorAll(".seg button").forEach(b => (b.onclick = () => { typeFilter = b.dataset.t; renderPanel(); }));
   const box = p.querySelector("#denoms");
-  if (typeFilter !== "coin") { const n = denomGroup(c, "note", c.notes); n && box.append(n); }
-  if (typeFilter !== "note") { const k = denomGroup(c, "coin", c.coins); k && box.append(k); }
-  if (!box.children.length) box.innerHTML = c.status === "former"
-    ? "<p class='muted'>Denominations for this currency haven't been added yet. Add them to its entry in js/data-extra.js.</p>"
-    : "<p>Nothing to show for this filter.</p>";
+  if (c !== setTabFor) { setTab = ""; setTabFor = c; }
+  const hasOwn = (c.notes && c.notes.length) || (c.coins && c.coins.length);
+  if (setTab && typeof WMAExtra !== "undefined" && window.EXTRA_IMAGES) {
+    box.innerHTML = WMAExtra.render(setTab, c.c, typeFilter);
+  } else {
+    if (typeFilter !== "coin") { const n = denomGroup(c, "note", c.notes); n && box.append(n); }
+    if (typeFilter !== "note") { const k = denomGroup(c, "coin", c.coins); k && box.append(k); }
+    if (!box.children.length) box.innerHTML = c.status === "former"
+      ? "<p class='muted'>Pictures of this currency are coming soon.</p>"
+      : "<p>Nothing to show for this filter.</p>";
+  }
+  // tabs for older designs, commemoratives, variants and so on
+  if (typeof WMAExtra !== "undefined") WMAExtra.load(() => {
+    if (selected !== c) return;
+    const sets = WMAExtra.available(c.c), tabs = p.querySelector("#settabs");
+    if (!sets.length || !tabs) return;
+    if (!setTab && !hasOwn) { setTab = sets[0][0]; renderPanel(); return; }
+    tabs.hidden = false;
+    const list = (hasOwn ? [["", "Current"]] : []).concat(sets.map(s => [s[0], s[1]]));
+    tabs.innerHTML = list.map(([k, t]) => `<button type="button" data-set="${k}" class="${setTab === k ? "on" : ""}">${t}${k ? ` <span>${WMAExtra.count(k, c.c)}</span>` : ""}</button>`).join("");
+    tabs.querySelectorAll("button").forEach(b => (b.onclick = () => { setTab = b.dataset.set; renderPanel(); }));
+  });
 }
 
 // ---------- calculator ----------

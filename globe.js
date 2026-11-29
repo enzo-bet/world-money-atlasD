@@ -190,16 +190,28 @@
         sideHTML(c, kind, v, "back") + "<small>Back</small></div></div><figcaption>" + label + "</figcaption></figure>";
     }).join("");
   }
-  function renderMoney(f, entry) {
+  function renderMoney(f, entry, setKey) {
     var h = historyOf(f), c = findCurrency(entry[3]);
+    var hasOwn = c && ((c.notes && c.notes.length) || (c.coins && c.coins.length));
+    var sets = (typeof WMAExtra !== "undefined" && window.EXTRA_IMAGES) ? WMAExtra.available(entry[3]) : [];
+    if (setKey == null) setKey = (!hasOwn && sets.length) ? sets[0][0] : "";
     var chips = h.slice().reverse().map(function (e, i) {
       return '<button type="button" class="mchip' + (e === entry ? " on" : "") + '" data-i="' + (h.length - 1 - i) + '">' + e[0] + ' <span>' + fmtRange(e) + "</span></button>";
     }).join("");
     var html = '<div class="money-head"><div><p class="kicker">Money of</p><h2 id="money-title">' + nameOf(f) + '</h2></div><button type="button" class="money-close" aria-label="Close">×</button></div>' +
       '<div class="mchips" role="tablist" aria-label="Currencies used">' + chips + "</div>" +
       '<div class="money-sub"><b>' + entry[0] + "</b> · " + fmtRange(entry) + (entry[2] == null ? ' <span class="tag cur">In use</span>' : ' <span class="tag old">Former</span>') + "</div>";
-    var hasArt = c && ((c.notes && c.notes.length) || (c.coins && c.coins.length));
-    if (hasArt) {
+    if (sets.length) {
+      var tabList = (hasOwn ? [["", "Current"]] : []).concat(sets);
+      html += '<div class="settabs">' + tabList.map(function (s) {
+        return '<button type="button" data-set="' + s[0] + '" class="' + (setKey === s[0] ? "on" : "") + '">' + s[1] + (s[0] ? " <span>" + WMAExtra.count(s[0], entry[3]) + "</span>" : "") + "</button>";
+      }).join("") + "</div>";
+    }
+    var hasArt = hasOwn;
+    if (setKey) {
+      html += WMAExtra.render(setKey, entry[3], "");
+      html += '<p class="muted fine">Pictures are illustrations, not the real artwork.</p>';
+    } else if (hasArt) {
       if (c.notes && c.notes.length) html += "<h3>Banknotes</h3><div class=\"money-grid notes\">" + denomCards(c, "note", c.notes) + "</div>";
       if (c.coins && c.coins.length) html += "<h3>Coins</h3><div class=\"money-grid coins\">" + denomCards(c, "coin", c.coins) + "</div>";
       html += '<p class="muted fine">Pictures are illustrations, not the real artwork.</p>';
@@ -209,7 +221,10 @@
     modalBody.innerHTML = html;
     modalBody.querySelector(".money-close").addEventListener("click", closeMoney);
     modalBody.querySelectorAll(".mchip").forEach(function (b) { b.addEventListener("click", function () { renderMoney(f, h[+b.dataset.i]); }); });
+    modalBody.querySelectorAll(".settabs button").forEach(function (b) { b.addEventListener("click", function () { renderMoney(f, entry, b.dataset.set); }); });
+    modalState = { f: f, entry: entry };
   }
+  var modalState = null;
   function openMoney(f) {
     var h = historyOf(f); if (!h) return;
     var entry = currencyAt(f, year) || h[h.length - 1];
@@ -217,6 +232,9 @@
     renderMoney(f, entry);
     modal.hidden = false; document.body.classList.add("modal-open");
     var btn = modalBody.querySelector(".money-close"); if (btn) btn.focus();
+    if (typeof WMAExtra !== "undefined" && !window.EXTRA_IMAGES) {
+      WMAExtra.load(function () { if (!modal.hidden && modalState && modalState.f === f) renderMoney(f, modalState.entry); });
+    }
   }
   function closeMoney() { modal.hidden = true; document.body.classList.remove("modal-open"); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
   modal.addEventListener("click", function (ev) { if (ev.target === modal) closeMoney(); });
