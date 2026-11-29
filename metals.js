@@ -2,7 +2,8 @@
   const WIKI_GEM = { diamond: "Diamond", ruby: "Ruby", sapphire: "Sapphire", emerald: "Emerald", spinel: "Spinel", tanzanite: "Tanzanite", aquamarine: "Aquamarine (gem)", paraiba: "Paraíba tourmaline", opal: "Opal", topaz: "Topaz", amethyst: "Amethyst", garnet: "Garnet",
     alexandrite: "Alexandrite", padparadscha: "Padparadscha", redberyl: "Red beryl", benitoite: "Benitoite", demantoid: "Demantoid", tsavorite: "Tsavorite",
     jadeite: "Jadeite", morganite: "Morganite", peridot: "Peridot", tourmaline: "Tourmaline", zircon: "Zircon", kunzite: "Kunzite", moonstone: "Moonstone (gemstone)",
-    citrine: "Citrine (quartz)", iolite: "Cordierite", turquoise: "Turquoise", lapis: "Lapis lazuli" };
+    citrine: "Citrine (quartz)", iolite: "Cordierite", turquoise: "Turquoise", lapis: "Lapis lazuli",
+    chrysoberyl: "Chrysoberyl", spessartine: "Spessartine", sphene: "Titanite", sunstone: "Sunstone", chromediopside: "Diopside", nephrite: "Nephrite" };
   const $ = s => document.querySelector(s);
   const ozt = 31.1034768, price = {}, gemPrice = {};
   METALS.forEach(m => price[m.id] = m.usd);
