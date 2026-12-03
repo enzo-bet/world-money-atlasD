@@ -178,6 +178,9 @@
   }
   function sideHTML(c, kind, v, side) {
     var rel = (typeof folderName === "function" ? folderName(c) : c.c) + "/" + (kind === "note" ? "Banknotes" : "Coins") + "/" + v + "-" + side + ".png";
+    if (typeof PHOTOS !== "undefined" && PHOTOS.has("ai/" + rel.slice(0, -4))) {
+      return '<img loading="lazy" alt="' + side + ' (photo)" src="images-photo/ai/' + rel.slice(0, -4).split("/").map(encodeURIComponent).join("/") + '.jpg">';
+    }
     if (typeof AI_IMAGES !== "undefined" && AI_IMAGES.has(rel)) {
       return '<img loading="lazy" alt="' + side + '" src="images-ai/' + rel.split("/").map(encodeURIComponent).join("/") + '">';
     }

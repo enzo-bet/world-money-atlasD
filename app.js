@@ -26,9 +26,16 @@ function sideBox(c, kind, v, side) {
   box.className = "sbox"; d.className = "side";
   cap.textContent = side[0].toUpperCase() + side.slice(1); box.append(d, cap);
   const art = illustrate(c, kind, v, side);
-  // AI-generated picture (made with tools/generate_images.py) wins when it exists; otherwise the drawn illustration.
+  // A checked photo wins; then the AI-generated picture (tools/generate_images.py); otherwise the drawn illustration.
   const rel = folderName(c) + "/" + (kind === "note" ? "Banknotes" : "Coins") + "/" + v + "-" + side + ".png";
-  if (typeof AI_IMAGES !== "undefined" && AI_IMAGES.has(rel)) {
+  if (typeof PHOTOS !== "undefined" && PHOTOS.has("ai/" + rel.slice(0, -4))) {
+    const img = new Image(); img.alt = side + " of " + c.n + " " + v; img.loading = "lazy";
+    img.style.cssText = "max-width:100%;height:auto;display:block;margin:auto";
+    img.onerror = () => { d.innerHTML = art.svg; };
+    img.src = "images-photo/ai/" + rel.slice(0, -4).split("/").map(encodeURIComponent).join("/") + ".jpg"; d.appendChild(img);
+    cap.textContent += " · Photo";
+    cap.title = "Photo of the real " + (kind === "note" ? "banknote" : "coin") + ".";
+  } else if (typeof AI_IMAGES !== "undefined" && AI_IMAGES.has(rel)) {
     const img = new Image(); img.alt = side + " of " + c.n + " " + v; img.loading = "lazy";
     img.style.cssText = "max-width:100%;height:auto;display:block;margin:auto";
     img.onerror = () => { d.innerHTML = art.svg; };
@@ -102,6 +109,16 @@ function denomGroup(c, kind, values) {
   return wrap;
 }
 
+// photos of whole coin sets (images-photo/coinsets), front row and back row in one picture
+function coinSetsHTML(c) {
+  const list = typeof COIN_SETS !== "undefined" && COIN_SETS[c.c];
+  if (!list || !list.length) return "";
+  const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+  return `<details class="xseries coinsets"${list.length < 4 ? " open" : ""}><summary>Coin set photos <span class="xcount">${list.length}</span></summary>` +
+    list.map(([f, cap]) => `<figure><a href="images-photo/coinsets/${encodeURIComponent(f)}" target="_blank" rel="noopener"><img loading="lazy" src="images-photo/coinsets/${encodeURIComponent(f)}" alt="${esc((cap || c.n) + " coin set, both sides")}"></a>${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`).join("") +
+    `<p class="muted fine">Each photo shows one side of every coin on the top row and the other side underneath.</p></details>`;
+}
+
 function renderPanel() {
   const p = $("#panel");
   if (!selected) {
@@ -125,8 +142,9 @@ function renderPanel() {
         `<button data-t="${v}" class="${typeFilter === v ? "on" : ""}">${t}</button>`).join("")}
     </div>
     <div id="denoms"></div>
+    ${coinSetsHTML(c)}
     <div id="wikibox"></div>
-    <p class="muted fine">Illustrations marked "real colours" follow the real colour scheme (and the metal and shape for coins); the rest are generic. None are the actual artwork.</p>`;
+    <p class="muted fine">Pictures marked "Photo" show the real coin or banknote. Illustrations marked "real colours" follow the real colour scheme (and the metal and shape for coins); the rest are generic and are not the actual artwork.</p>`;
   p.querySelector(".close").onclick = () => p.classList.remove("open");
   showWiki(c);
   p.querySelectorAll(".seg button").forEach(b => (b.onclick = () => { typeFilter = b.dataset.t; renderPanel(); }));
