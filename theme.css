@@ -154,6 +154,10 @@ font[style]{background:none!important;box-shadow:none!important}
 .coinsets img{display:block;width:100%;height:auto;border-radius:8px;background:#fff}
 .coinsets figcaption{font-size:12.5px;color:var(--muted);margin-top:4px}
 .coinsets .fine{margin:0 12px 12px}
+.coinsets .xgrid{margin:0 2px 16px}
+.coinsets .xcard img{width:100%;max-width:64px;border-radius:8px;background:#fff}
+.xcard.retired{opacity:.72}
+.xcard.retired figcaption small{color:#e07a6a;font-weight:500}
 .xseries .xcount{margin-left:auto;padding:0 8px;border-radius:999px;background:var(--surface2);color:var(--muted);font-size:11.5px;font-weight:500}
 .xgrid{display:grid;gap:8px;padding:0 10px 10px}
 .xgrid.notes{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}

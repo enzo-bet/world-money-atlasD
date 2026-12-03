@@ -114,9 +114,18 @@ function coinSetsHTML(c) {
   const list = typeof COIN_SETS !== "undefined" && COIN_SETS[c.c];
   if (!list || !list.length) return "";
   const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+  // the coins of one set photo, cut out and ordered from lowest to highest value (COIN_SET_COINS)
+  const coins = f => {
+    const cs = typeof COIN_SET_COINS !== "undefined" && COIN_SET_COINS[f];
+    if (!cs || !cs.length) return "";
+    const dir = "images-photo/coinsets/" + encodeURIComponent(f.replace(/\.jpg$/i, "")) + "/";
+    const face = (stem, s, label) => `<div><img loading="lazy" decoding="async" alt="${esc(label + (s === "f" ? ", front" : ", back"))}" src="${dir}${encodeURIComponent(stem)}-${s}.jpg"><small>${s === "f" ? "Front" : "Back"}</small></div>`;
+    return `<div class="xgrid coins">` + cs.map(([label, stem, old]) =>
+      `<figure class="xcard coin${old ? " retired" : ""}"><div class="faces">${face(stem, "f", label)}${face(stem, "b", label)}</div><figcaption>${esc(label)}${old ? `<small>No longer issued</small>` : ""}</figcaption></figure>`).join("") + `</div>`;
+  };
   return `<details class="xseries coinsets"${list.length < 4 ? " open" : ""}><summary>Coin set photos <span class="xcount">${list.length}</span></summary>` +
-    list.map(([f, cap]) => `<figure><a href="images-photo/coinsets/${encodeURIComponent(f)}" target="_blank" rel="noopener"><img loading="lazy" src="images-photo/coinsets/${encodeURIComponent(f)}" alt="${esc((cap || c.n) + " coin set, both sides")}"></a>${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`).join("") +
-    `<p class="muted fine">Each photo shows one side of every coin on the top row and the other side underneath.</p></details>`;
+    list.map(([f, cap]) => `<figure><a href="images-photo/coinsets/${encodeURIComponent(f)}" target="_blank" rel="noopener"><img loading="lazy" src="images-photo/coinsets/${encodeURIComponent(f)}" alt="${esc((cap || c.n) + " coin set, both sides")}"></a>${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>${coins(f)}`).join("") +
+    `<p class="muted fine">Each photo shows one side of every coin on the top row and the other side underneath. Below each photo the coins are cut out one by one, from lowest to highest value.</p></details>`;
 }
 
 function renderPanel() {
