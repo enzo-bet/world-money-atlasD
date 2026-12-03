@@ -61,6 +61,32 @@
     return src ? '<div><img loading="lazy" decoding="async" alt="' + side + '" src="' + src + '"><small>' + (side === "front" ? "Front" : "Back") + "</small></div>" : "";
   }
 
+  // face value of a label such as "10 euro", "2014 10 cents", "2014 €2", "2000-P 1 dollar - Sacagawea"
+  // returns null when the label is not a denomination (e.g. "2009 10th anniversary of ...")
+  function valueOf(label) {
+    var s = String(label).replace(/(\d*)½/, function (_, d) { return (d || "0") + ".5"; }).replace(/^half\b/i, "0.5");
+    // a leading year is dropped when a capital, currency sign or number follows ("2014 €1", "2013 Frontier 10 dollars"),
+    // but kept when a unit word follows ("2000 pesos")
+    var rest = s.replace(/^(1[5-9]|20)\d\d(-[A-Z]+)?\s+(?=[A-Z€$£¥₹₽]|\D{0,3}\d)/, "").split(/\s[-–—]\s/)[0];
+    var m = rest.match(/(\d[\d,.]*)\s*(.*)$/);
+    if (!m) return null;
+    var tail = m[2];
+    if (/^(st|nd|rd|th)\b|^(years?|anniversary|centenary)\b/i.test(tail)) return null;
+    var v = parseFloat(m[1].replace(/,(?=\d{3}\b)/g, "").replace(/\.$/, "").replace(",", "."));
+    if (isNaN(v)) return null;
+    if (/^c\b/i.test(tail) || /\b(cents?|centimes?|centesim[oi]|céntimos?|centavos?|penny|pence|pfennigs?|kopeks?|kopecks?|kopiyok|paisa|paise|sen|øre|öre|haler|grosz[ye]?|halalas?|fils|piastres?|qirsh|santims?|stotink[ia]|lipa|bani|ban|fill[eé]r|tiyin|lumma|para|groschen|agorot|agora|satang|rappen)\b/i.test(tail)) v /= 100;
+    return v;
+  }
+  function yearOf(label) { var y = String(label).match(/^(1[5-9]|20)\d\d/); return y ? +y[0] : Infinity; }
+  // lowest face value first; series that are not denominations (commemoratives) go oldest first
+  function byValue(items) {
+    var vals = items.map(function (it) { return valueOf(it[0]); });
+    var key = vals.every(function (v) { return v !== null; }) ? function (i) { return vals[i]; } : function (i) { return yearOf(items[i][0]); };
+    return items.map(function (it, i) { return [key(i), i, it]; })
+      .sort(function (a, b) { return (a[0] - b[0]) || (a[1] - b[1]); })
+      .map(function (x) { return x[2]; });
+  }
+
   // kindFilter: "" (all), "coin" or "note"
   function render(set, code, kindFilter) {
     var folder = folderFor(set, code);
@@ -72,7 +98,7 @@
     // banknotes first, then coins
     groups = groups.slice().sort(function (a, b) { return a[0] === b[0] ? 0 : a[0] === "n" ? -1 : 1; });
     return groups.map(function (g, gi) {
-      var kind = g[0], series = g[1], items = g[2];
+      var kind = g[0], series = g[1], items = byValue(g[2]); // lowest value first
       var cards = items.map(function (it) {
         var label = it[0], flag = it[1];
         var f = flag.indexOf("f") >= 0 ? url(set, folder, kind, series, label, "front") : null;
