@@ -1,0 +1,77 @@
+Ho Chi Minh Stock Exchange (HoSE, HOSE, or HSX; Vietnamese: Sở Giao dịch Chứng khoán Thành phố Hồ Chí Minh, lit. 'Department for Stock Exchange of Ho Chi Minh City'), formerly the HCMC Securities Trading Center (HoSTC; Trung tâm Giao dịch Chứng khoán TP.HCM), is a stock exchange headquartered at the Exchange Tower in the Financial District, Saigon ward, former District 1 of Ho Chi Minh City, Vietnam. The HoSE is the largest stock exchange in Vietnam. It is owned by the Vietnam Stock Exchange.
+
+
+== History ==
+
+The original Ho Chi Minh City Stock Exchange building is an architectural structure built during the French colonial era with the address 45 Quai de Belgique. It was originally the headquarters of the Saigon Chamber of Commerce (French: Chambre de commerce de Saïgon; Vietnamese: Phòng Thương mại Sài Gòn). In 1957, the building was handed over to the government of the Republic of Vietnam and became the Senate House of National Assembly of the Republic of Vietnam known as Diên Hồng Palace (Vietnamese: Hội trường Diên Hồng), where government conferences were held with the address 45 Bến Chương Dương (Chương Dương Quay). From 1967, Diên Hồng Palace became the headquarters of the Senate of the Republic of Vietnam [vi] until the Fall of Saigon in 1975. After 1975, the building temporarily housed several agencies and units of the Ho Chi Minh City government. In 1999, the People's Committee of Ho Chi Minh City decided to hand over the building to be the headquarters of the Stock Exchange.
+
+The stock exchange was established in 1998 under Decision No. 127/1998/QD-TTg of the Prime Minister of Vietnam as HCMC Securities Trading Center. It officially opened on July 20, 2000, and had its first trading session on July 28, 2000, with two listed companies and six security company members.
+
+According to Decision No. 599/2007/QD-TTg of the Prime Minister in 2007, HCM Securities Trading Center was transformed into HCM Stock Exchange, with initial charter capital of VND 1,000 billion and the Ministry of Finance as the owner representing the agency. As of its 14th anniversary, the new 12-story Exchange Tower behind the older building was inaugurated with address of No. 1 Nam Kỳ Khởi Nghĩa Street, while the former building has changed as 16 Võ Văn Kiệt Boulevard, as of the East–West Highway was completed and Chương Dương Quay with the Hàm Tử Quay and Lê Quang Liêm Quay (later changed as Trần Văn Kiểu Street in 1985) were merged into one. The charter capital was adjusted to VND 2,000 billion in 2015. In 2016, Data and Backup Center in the Quang Trung Software City was completed.
+The Prime Minister issued Decision No. 37/2020/QD-TTg on December 23, 2020, establishing the Vietnam Stock Exchange. Accordingly, The Hanoi Stock Exchange and Ho Chi Minh Stock Exchange became subsidiaries with 100% of charter capital owned by the Vietnam Stock Exchange.
+
+
+== Overview ==
+
+
+=== Capital ===
+Vietnam Stock Exchange was established as a one-member limited liability company to organize a security trading market. Its VND 3,000 billion charter capital is held by the State. It has bank accounts with the State Treasury and domestic commercial banks that do business in Vietnamese đồng and foreign currencies. By national law, the exchange is tasked with financial regimes, statistical reporting, accounting, and auditing.
+
+
+=== Buildings ===
+The Ho Chi Minh Stock Exchange Headquarter building or also known as the Exchange Tower is located on streets of Nguyễn Công Trứ, Nam Kỳ Khởi Nghĩa and Võ Văn Kiệt Blvd., Bến Thành, in the Financial District. While the Data and Backup Center is about 15km to the northwest in Quang Trung Software City, Trung Mỹ Tây, both are in Ho Chi Minh City.
+
+
+== Products ==
+
+
+=== Trading products ===
+Currently, Ho Chi Minh Stock Exchange is trading securities products such as stocks, closed fund certificates, ETF certificates, and covered warrants.
+
+
+=== Indices ===
+
+
+==== VNIndex ====
+VNIndex (or VN Index, and sometimes abbreviated as VNI) was the first and is currently the mainline index representing the Vietnamese stock market. It compares the current values of market capital to the base value of market capital. The value of market capital is calculated by the index formula which is adjusted in scenarios such as new listings, delistings, and changes in listing capital. VNIndex calculating formula: VN Index = (Current market value / Base market value) x 100
+
+
+==== HOSE index ====
+The HOSE Index was launched in 2014. It allows HOSE's listing stocks to reach requirements on eligibility, free-floating rate, and liquidity. HOSE Index accounts for more than 90% trading value and more than 80% capital value of listing Vietnamese stocks in HOSE.
+Structure of HOSE Index:
+
+VNAllshare is a capitalization index consisting of stocks listed on HOSE that meet the screening requirements for eligibility, freely transferable ratio, and liquidity.
+VN30 is a capitalization index designed to measure the growth of the top thirty companies in terms of market capitalization and liquidity in VNAllshare.
+VNMidcap is a capitalization index that measures the growth of seventy medium-sized companies in VNAllshare.
+VN100: is a market capitalization index combining component stocks of VN30 and VNMidcap.
+VNSmallcap is a capitalization index designed to measure the growth of small-sized companies in VNAllshare.
+VNAllshare Sector Indices include industry indices with VNAllshare's component stocks, classified according to the Global Industry Classification Standard (GICS®).
+VNSI is a price index calculated using the free-float adjusted market capitalization method with the composition of the listed companies with the best sustainable development scores. It has a real-time calculation frequency of five seconds.
+
+
+==== Sector indices ====
+Currently, HOSE has ten sector indices:
+
+Consumers sector (VNCONS)
+Energy sector (VNENE)
+Financial sector (VNFIN)
+Healthcare sector (VNHEAL)
+Material sector (VNMAT)
+Industrial sector (VNIND)
+Information Technology Sector  (VNIT)
+Material sector (VNMAT)
+Real Estate sector (VNREAL)
+Utilities sector (VNUTI)
+
+
+==== Investment indices ====
+In November 2019, HOSE introduced a modified index to adapt to the investment needs of domestic fund companies. Specifically, the Vietnam Leading Financial Index (VNFIN LEAD) Vietnam Financial Select Sector Index (VNFINSELECT), and Vietnam Diamond Index (VN DIAMOND).
+
+
+== Trading activity ==
+
+The Ho Chi Minh Stock Exchange trades Monday through Friday, except on public holidays. The trading limit for stocks and fund certificates is +/-7%; this does not apply to bonds. On the first trading day of a new listing stock, the trading limit is +/-20%.
+
+
+== Listing on HOSE ==
+Listing requirements, applied according to Decree 155/2020/ND-CP detailing

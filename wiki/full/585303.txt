@@ -1,0 +1,32 @@
+In macroeconomic theory, liquidity preference  is the demand for money, considered as liquidity. The concept was first developed by John Maynard Keynes in his book The General Theory of Employment, Interest and Money (1936) to explain the determination of the interest rate by the supply and demand for money.
+The liquidity preference theory by Keynes was a refinement of Silvio Gesell's theory that interest is caused by the store of value function of money.
+The demand for money as an asset was theorized to depend on the interest foregone by not holding bonds (here, the term "bonds" can be understood to also represent stocks and other less liquid assets in general, as well as government bonds). Interest rates, he argues, cannot be a reward for saving as such because, if a person hoards his savings in cash, keeping it under his mattress say, he will receive no interest, although he has nevertheless refrained from consuming all his current income. Instead of a reward for saving, interest, in the Keynesian analysis, is a reward for parting with liquidity. According to Keynes, money is the most liquid asset. Liquidity is a potentially valuable attribute of an asset, in circumstances requiring cash money to meet obligations or contingencies. The more quickly an asset can be converted into cash money at or near the present value of its expected long-term cash flow, the more liquid it is said to be.
+
+
+== Background ==
+
+Keynes acknowledged that the German-Argentine economist Silvio Gesell developed some of the central elements of a precursor theory of interest, decades before he published The General Theory of Employment, Interest and Money in 1936.
+Gesell created a Robinson Crusoe economy thought experiment which showed that interest rates tend to exist in monetary economies while not existing in barter economies.
+Gesell identified that interest rates are a purely monetary phenomenon.
+However, Keynes believed that Gesell's theory only amounted to "half a theory", since Gesell failed to discern the importance of liquidity.
+Keynes improved upon Gesell's theory of interest by explicitly recognizing that money has the advantage of liquidity over commodities.
+Other scholars like Guido Giacomo Preparata have claimed Keynes essentially stole Gesell's ideas, and then deradicalized them to aid the existing capitalist order.
+
+
+== Theory ==
+According to Keynes, demand for liquidity is determined by three motives:
+
+the transactions motive: people prefer to have liquidity to assure basic transactions, for their income is not constantly available. The amount of liquidity demanded is determined by the level of income: the higher the income, the more money demanded for carrying out increased spending.
+the precautionary motive: people prefer to have liquidity in the case of social unexpected problems that need unusual costs. The amount of money demanded for this purpose increases as income increases.
+speculative motive: people retain liquidity to speculate that bond prices will fall. When the interest rate decreases people demand more money to hold until the interest rate increases, which would drive down the price of an existing bond to keep its yield in line with the interest rate. Thus, the lower the interest rate, the more money demanded (and vice versa).
+The liquidity-preference relation can be represented graphically as a schedule of the money demanded at each different interest rate. The supply of money together with the liquidity-preference curve in theory interact to determine the interest rate at which the quantity of money demanded equals the quantity of money supplied (see IS/LM model).
+According to the Freiwirtschaft school of economics, if the liquidity preference theory of interest rates is correct, then demurrage currency would theoretically have no interest rates, since demurrage money cannot be used as a long-term store of value.
+
+
+== Alternatives ==
+A major rival to the liquidity preference theory of interest is the time preference theory, to which liquidity preference was actually a response. Because liquidity is effectively the ease at which assets can be converted into currency, liquidity can be considered a more complex term for the amount of time committed in order to convert an asset. Thus, in some ways, it is extremely similar to time preference.
+
+
+== Criticisms ==
+In Man, Economy, and State (1962), Murray Rothbard argues that the liquidity preference theory of interest suffers from a fallacy of mutual determination. Keynes alleges that the rate of interest is determined by liquidity preference. In practice, however, Keynes treats the rate of interest as determining liquidity preference. Rothbard states "The Keynesians therefore treat the rate of interest, not as they believe they do—as determined by liquidity preference—but rather as some sort of mysterious and unexplained force imposing itself on the other elements of the economic system."
+Criticism emanates also from post-Keynesian economists, such as circuitist Alain Parguez, professor of economics, University of Besançon, who "reject[s] the keynesian liquidity preference theory ... but only because it lacks sensible empirical foundations in a true monetary economy".
