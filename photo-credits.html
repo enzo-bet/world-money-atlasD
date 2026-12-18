@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo credits — World Money Atlas</title>
+<meta name="description" content="Authors and licences of the Wikimedia Commons photos of coins and banknotes used on the World Money Atlas.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="extra.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="theme.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+<script src="lang.js" defer></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0e0d16">
+<link rel="apple-touch-icon" href="/icon-180.png">
+</head>
+<body>
+<header><a class="logo" href="index.html#catalogue"><img class="logo-img" src="logo.svg" alt="" width="90" height="54"> WORLD MONEY <b>ATLAS</b></a>
+<nav><a class="nav-link" href="index.html#catalogue">Catalogue</a><a class="nav-link" href="globe.html">Globe</a><a class="nav-link" href="index.html#calculator">Calculator</a><a class="nav-link" href="commemorative.html">Commemorative designs</a><a class="nav-link" href="index.html#other">Other money</a><a class="nav-link" href="fictional.html">Fictional money</a><a class="nav-link" href="metals.html">Gold &amp; gems</a><a class="nav-link" href="crypto.html">Digital currencies</a><a class="nav-link" href="finance.html">Finance</a><a class="nav-link" href="index.html#security">Security</a><a class="nav-link" href="index.html#marked">Marked money</a><a class="nav-link" href="index.html#making">Money-making</a><a class="nav-link" href="articles.html">Articles</a><a class="nav-link" href="currencies.html">Currencies of the world</a></nav></header>
+<main class="view prose">
+<h1>Photo credits</h1>
+<p>Many coin and banknote photos on this site come from <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>, where people share pictures under free licences. Each photo is listed below with its author and licence. Click a name to see the original file, its full licence and where it came from.</p>
+<p class="muted">Pictures marked "Photo Commons" in the catalogue are these files. They are shown smaller than the originals and are not otherwise changed.</p>
+<input id="pcq" type="search" placeholder="Filter by currency, file or author…" style="width:100%;max-width:420px;margin:8px 0 14px">
+<p id="pccount" class="muted"></p>
+<ul id="pclist" class="pclist"></ul>
+<script src="images-photo/commons.js"></script>
+<script>
+(function () {
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[m]; }); };
+  var used = {};
+  Object.keys(COMMONS).forEach(function (k) { var p = k.split("/"); (used[COMMONS[k]] = used[COMMONS[k]] || []).push(p[1] + " " + (p[2] === "Coins" ? "coin" : "note") + " " + p[3].replace(/-(front|back)$/, " ($1)")); });
+  var rows = COMMONS_FILES.map(function (f, i) { return { f: f, use: (used[i] || []).join(", ") }; }).sort(function (a, b) { return a.use.localeCompare(b.use); });
+  function draw() {
+    var q = document.getElementById("pcq").value.toLowerCase().trim();
+    var list = rows.filter(function (r) { return !q || (r.use + " " + r.f[1] + " " + r.f[3]).toLowerCase().indexOf(q) >= 0; });
+    document.getElementById("pccount").textContent = list.length + " of " + rows.length + " photos";
+    document.getElementById("pclist").innerHTML = list.map(function (r) {
+      return "<li><strong>" + esc(r.use) + "</strong><br><a href=\"https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(r.f[1].replace(/ /g, "_")) + "\" target=\"_blank\" rel=\"noopener\">" + esc(r.f[1]) + "</a> · " + esc(r.f[3] || "unknown author") + (r.f[2] ? " · " + esc(r.f[2]) : "") + "</li>";
+    }).join("");
+  }
+  document.getElementById("pcq").addEventListener("input", draw); draw();
+})();
+</script>
+</main>
+<footer class="site-footer">
+<div class="fgrid">
+<div><p class="brand">WORLD MONEY <b>ATLAS</b></p><p class="small">A free guide to the coins and banknotes of the world, their history and how they are protected. All pictures are original illustrations, not the real artwork.</p></div>
+<div><h4>Explore</h4><ul><li><a href="index.html#catalogue">Catalogue</a></li><li><a href="globe.html">Currency globe</a></li><li><a href="index.html#calculator">Calculator</a></li><li><a href="commemorative.html">Commemorative designs</a></li><li><a href="metals.html">Gold &amp; gems</a></li><li><a href="crypto.html">Digital currencies</a></li><li><a href="finance.html">Finance and economics</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="articles.html">Articles</a></li><li><a href="currencies.html">Currencies of the world</a></li><li><a href="index.html#security">Security features</a></li><li><a href="index.html#marked">Marked money</a></li><li><a href="index.html#making">Money-making</a></li><li><a href="fictional.html">Fictional money</a></li></ul></div>
+<div><h4>Site</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="photo-credits.html">Photo credits</a></li></ul></div>
+</div>
+<div class="legal"><span>&copy; 2026 World Money Atlas</span><span>Information may contain mistakes; check important details with the issuing central bank or mint.</span></div>
+</footer><script src="chat.js" data-site="World Money Atlas" data-repo="enzo-bet/world-money-atlasD" data-repo-id="R_kgDOV_Ycrg" data-category="General" data-category-id="DIC_kwDOV_Ycrs4DMUbT" defer></script>
+<script src="atlas-links.js" data-site="money" defer></script>
+<script src="nav-groups.js" data-site="money" defer></script>
+<script src="/mobile.js" defer></script>
+</body></html>

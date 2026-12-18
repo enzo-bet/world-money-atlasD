@@ -181,6 +181,8 @@
     if (typeof PHOTOS !== "undefined" && PHOTOS.has("ai/" + rel.slice(0, -4))) {
       return '<img loading="lazy" alt="' + side + ' (photo)" src="images-photo/ai/' + rel.slice(0, -4).split("/").map(encodeURIComponent).join("/") + '.jpg">';
     }
+    var cp = typeof commonsPhoto === "function" && commonsPhoto("ai/" + rel.slice(0, -4));
+    if (cp) return '<img loading="lazy" alt="' + side + ' (photo)" title="' + cp.credit.replace(/"/g, "&quot;") + '" src="' + cp.src + '">';
     if (typeof AI_IMAGES !== "undefined" && AI_IMAGES.has(rel)) {
       return '<img loading="lazy" alt="' + side + '" src="images-ai/' + rel.split("/").map(encodeURIComponent).join("/") + '">';
     }

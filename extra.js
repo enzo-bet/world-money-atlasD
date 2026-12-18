@@ -53,6 +53,7 @@
     // a checked photo (images-photo/manifest.js) takes the place of a former-currency illustration with the same name
     var key = parts.concat([label + "-" + side]).join("/");
     if (!series && typeof PHOTOS !== "undefined" && PHOTOS.has(key)) return "images-photo/" + key.split("/").map(encodeURIComponent).join("/") + ".jpg";
+    if (!series && typeof commonsPhoto === "function" && commonsPhoto(key)) return commonsPhoto(key).src;
     if (series) parts.push(series);
     parts.push(label + "-" + side + ".png");
     return "images-extra/" + parts.map(encodeURIComponent).join("/");

@@ -35,6 +35,17 @@ function sideBox(c, kind, v, side) {
     img.src = "images-photo/ai/" + rel.slice(0, -4).split("/").map(encodeURIComponent).join("/") + ".jpg"; d.appendChild(img);
     cap.textContent += " · Photo";
     cap.title = "Photo of the real " + (kind === "note" ? "banknote" : "coin") + ".";
+  } else if (typeof commonsPhoto === "function" && commonsPhoto("ai/" + rel.slice(0, -4))) {
+    // a freely licensed photo from Wikimedia Commons (images-photo/commons.js)
+    const cp = commonsPhoto("ai/" + rel.slice(0, -4));
+    const img = new Image(); img.alt = side + " of " + c.n + " " + v; img.loading = "lazy";
+    img.style.cssText = "max-width:100%;height:auto;display:block;margin:auto";
+    img.onerror = () => { d.innerHTML = art.svg; cap.textContent = side[0].toUpperCase() + side.slice(1); };
+    img.src = cp.src; d.appendChild(img);
+    cap.append(" \u00b7 Photo ");
+    const a = document.createElement("a"); a.href = cp.page; a.target = "_blank"; a.rel = "noopener"; a.className = "cpcredit"; a.textContent = "Commons";
+    cap.append(a);
+    cap.title = cp.credit;
   } else if (typeof AI_IMAGES !== "undefined" && AI_IMAGES.has(rel)) {
     const img = new Image(); img.alt = side + " of " + c.n + " " + v; img.loading = "lazy";
     img.style.cssText = "max-width:100%;height:auto;display:block;margin:auto";
@@ -153,7 +164,7 @@ function renderPanel() {
     <div id="denoms"></div>
     ${coinSetsHTML(c)}
     <div id="wikibox"></div>
-    <p class="muted fine">Pictures marked "Photo" show the real coin or banknote. Illustrations marked "real colours" follow the real colour scheme (and the metal and shape for coins); the rest are generic and are not the actual artwork.</p>`;
+    <p class="muted fine">Pictures marked "Photo" show the real coin or banknote. Photos marked "Commons" come from Wikimedia Commons; see <a href="photo-credits.html">photo credits</a>. Illustrations marked "real colours" follow the real colour scheme (and the metal and shape for coins); the rest are generic and are not the actual artwork.</p>`;
   p.querySelector(".close").onclick = () => p.classList.remove("open");
   showWiki(c);
   p.querySelectorAll(".seg button").forEach(b => (b.onclick = () => { typeFilter = b.dataset.t; renderPanel(); }));
